@@ -259,9 +259,11 @@ class HeosClient(
                 connection = null
                 conn.close()
                 failAllPending()
+                // Drop a wake-up that arrived while connected, before Disconnected becomes visible:
+                // a reconnectNow() from someone who has already seen Disconnected must not be lost.
+                wakeUp.tryReceive()
                 _connectionState.value = ConnectionState.Disconnected
             }
-            wakeUp.tryReceive() // drop a wake-up that arrived while connected
             log.d { "heos: disconnected from $host, next attempt in at most $backoff ms" }
             val woken = kotlinx.coroutines.withTimeoutOrNull(backoff) { wakeUp.receive() } != null
             backoff = if (woken) config.initialBackoffMs else (backoff * 2).coerceAtMost(config.maxBackoffMs)

@@ -94,3 +94,5 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
   tint of Material's default colours
 - The about screen names the copyright holder, lists all libraries and icons in the app and opens the
   full text of every license; the README explains the terms for modified versions and contributions
+- A reconnect that is asked for right when the HEOS connection drops, e.g. because the screen turns on,
+  is no longer lost; before, FIVOLA could wait for the regular retry instead
