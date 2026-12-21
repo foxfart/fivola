@@ -7,6 +7,7 @@ Thank you for helping. FIVOLA is a small hobby project, so reviews can take a fe
 - **Bigger changes:** open an issue first and describe what you plan, so that nobody works in vain.
 - **Small fixes, typos and translations:** send a pull request right away.
 - **Security issues:** do not open a public issue; see [SECURITY.md](SECURITY.md).
+- **Conduct:** please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Pull requests
 
