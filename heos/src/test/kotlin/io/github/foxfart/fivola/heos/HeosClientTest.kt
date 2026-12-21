@@ -216,8 +216,11 @@ class HeosClientTest {
             scope,
             HeosClient.Config(port = server.port, requestTimeoutMs = 500, initialBackoffMs = 30_000, maxBackoffMs = 30_000),
         )
+        // Answering a request proves that the server knows the connection and can drop it.
+        server.handler = { listOf(response("system/heart_beat")) }
         slow.start(server.host)
         withTimeout(3_000) { slow.connectionState.first { it is HeosClient.ConnectionState.Connected } }
+        slow.heartBeat()
         server.dropClients()
         withTimeout(3_000) { slow.connectionState.first { it is HeosClient.ConnectionState.Disconnected } }
         slow.reconnectNow()
