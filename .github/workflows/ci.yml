@@ -22,12 +22,16 @@ jobs:
       - name: Check for personal data
         run: sh tools/check-personal-data.sh
 
-      - uses: actions/setup-java@v4
+      # Fails if gradle/wrapper/gradle-wrapper.jar is not an official Gradle release.
+      - uses: gradle/actions/wrapper-validation@v6
+
+      # Caches the Gradle dependencies with GitHub's own open-source cache. setup-gradle is not
+      # used: since version 6 its caching is a proprietary component with separate terms of use.
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v4
+          cache: gradle
 
       - name: Install Android platform 37.2
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2"
