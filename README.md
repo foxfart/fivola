@@ -32,10 +32,14 @@
 Everywhere else (other apps, Bluetooth, calls, Spotify on the phone itself) your volume keys work
 as if FIVOLA were not installed.
 
-| Start screen | On-screen hint | Settings |
-|:---:|:---:|:---:|
-| <img src="docs/images/screenshot-start.png" alt="Start screen" width="220"> | <img src="docs/images/screenshot-hint.png" alt="On-screen hint" width="220"> | <img src="docs/images/screenshot-settings.png" alt="Settings" width="220"> |
-| Live status, step size at hand | Speaker and volume at a glance | Steps, maximum volume, feedback |
+<p align="center">
+  <img src="docs/images/screenshot-start.png" alt="Start screen: live status, step size at hand" width="30%">
+  <img src="docs/images/screenshot-hint.png" alt="On-screen hint: speaker and volume at a glance" width="30%">
+  <img src="docs/images/screenshot-settings.png" alt="Settings: steps, maximum volume, feedback" width="30%">
+</p>
+<p align="center">
+  <sub><strong>Start screen</strong> with live status · <strong>On-screen hint</strong> with speaker and volume · <strong>Settings</strong> for steps, maximum volume and feedback</sub>
+</p>
 
 ## Stays out of your way
 
