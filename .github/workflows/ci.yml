@@ -35,7 +35,7 @@ jobs:
       - name: Build, test, lint
         run: ./gradlew assembleDebug assembleRelease test lint
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reports
