@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="status_open_settings">Impostazioni</string>
+    <string name="status_footer">In tutte le altre situazioni i tasti del volume funzionano come sempre.</string>
+
+    <string name="status_label_active">Attivo</string>
+    <string name="status_label_ready">Pronto</string>
+    <string name="status_label_off">Disattivato</string>
+    <string name="status_label_problem">Problema</string>
+
+    <string name="status_active_line">Spotify Connect su HEOS</string>
+    <string name="status_single_speaker">Altoparlante</string>
+    <plurals name="status_group_speakers">
+        <item quantity="one">Gruppo · %1$d altoparlante</item>
+        <item quantity="many">Gruppo · %1$d di altoparlanti</item>
+        <item quantity="other">Gruppo · %1$d altoparlanti</item>
+    </plurals>
+    <string name="status_volume_description">Volume %1$d di %2$d</string>
+    <string name="status_volume_slider">Volume</string>
+
+    <string name="status_waiting_title">In attesa di Spotify Connect</string>
+    <string name="status_waiting_text">Si avvia non appena Spotify suona su un altoparlante HEOS tramite Spotify Connect.</string>
+    <string name="status_elsewhere_title">Spotify suona altrove</string>
+    <string name="status_elsewhere_text">Spotify suona su un dispositivo che non fa parte di HEOS.</string>
+    <string name="status_paused_title">Spotify è in pausa</string>
+    <string name="status_paused_text">La regolazione fine torna non appena Spotify riprende su un altoparlante HEOS.</string>
+    <string name="status_ambiguous_title">Più di un altoparlante</string>
+    <string name="status_ambiguous_text">Più altoparlanti riproducono lo stesso brano. I tasti del volume funzionano come sempre.</string>
+    <string name="status_off_title">La regolazione fine del volume è disattivata</string>
+    <string name="status_off_text">I tasti del volume funzionano sempre normalmente.</string>
+    <string name="status_connecting_title">Connessione agli altoparlanti…</string>
+    <string name="status_connecting_text">I tasti del volume funzionano come sempre finché la connessione non è pronta.</string>
+
+    <string name="status_no_wifi_title">Nessuna rete Wi‑Fi</string>
+    <string name="status_same_wifi_text">FIVOLA deve essere sulla stessa rete Wi‑Fi dei tuoi altoparlanti.</string>
+    <string name="status_no_speakers_title">Nessun altoparlante HEOS trovato</string>
+    <string name="status_setup_incomplete_title">Configurazione incompleta</string>
+    <string name="status_setup_incomplete_text">Manca %1$s.</string>
+    <string name="status_missing_local_network">l’accesso alla rete locale</string>
+    <string name="status_missing_notification_access">l’accesso alle notifiche</string>
+    <string name="status_missing_key_service">il servizio dei tasti del volume</string>
+    <string name="status_key_service_title">Il servizio dei tasti del volume non è attivo</string>
+    <string name="status_key_service_text">Android lo ha interrotto. Disattivalo e riattivalo nelle impostazioni di accessibilità.</string>
+    <string name="status_connection_lost_title">Connessione a HEOS persa</string>
+    <string name="status_connection_lost_text">Riconnessione…</string>
+    <string name="status_unreachable_title">Altoparlante non raggiungibile</string>
+    <string name="status_unreachable_text">Per ora i tasti del volume funzionano come sempre.</string>
+
+    <string name="status_action_wifi_settings">Impostazioni Wi‑Fi</string>
+    <string name="status_action_search_again">Cerca di nuovo</string>
+    <string name="status_action_enter_ip">Inserisci l’indirizzo IP</string>
+    <string name="status_action_continue_setup">Continua la configurazione</string>
+    <string name="status_action_accessibility_settings">Apri le impostazioni di accessibilità</string>
+
+    <string name="status_switch_title">Regolazione fine del volume</string>
+    <string name="status_switch_text">I tasti del volume usano piccoli passi mentre Spotify suona su HEOS.</string>
+    <string name="status_step_label">Passo per pressione</string>
+    <string name="status_step_helper">Su 100. Altri valori e un massimo nelle Impostazioni.</string>
+    <string name="status_step_helper_other">Ora %1$d. Puoi cambiarlo nelle Impostazioni.</string>
+</resources>

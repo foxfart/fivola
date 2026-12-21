@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="key_service_label">FIVOLA volume keys</string>
+    <string name="key_service_description">Lets FIVOLA catch the volume keys while Spotify plays to a HEOS speaker via Spotify Connect, and set the speaker volume in fine steps instead. The service receives key presses only. It cannot see screen content and does not record anything. In all other situations the keys work as usual.</string>
+    <string name="media_listener_label" translatable="false">FIVOLA</string>
+
+    <!-- On-screen hint while the volume changes. -->
+    <string name="volume_hint_mute">Mute</string>
+    <string name="volume_hint_maximum">Maximum</string>
+    <!-- Read by TalkBack: speaker or group name, then the volume. -->
+    <string name="volume_hint_spoken" translatable="false">%1$s %2$d</string>
+    <string name="volume_hint_unreachable">Speaker not reachable</string>
+    <string name="volume_hint_unreachable_text">Volume keys work as usual for now</string>
+
+    <string name="tile_label" translatable="false">FIVOLA</string>
+    <string name="tile_on">Fine steps on</string>
+    <string name="tile_off">Off</string>
+
+    <string name="problems_channel">Problems</string>
+    <string name="problems_channel_description">A single message when FIVOLA stops working, for example because a permission was taken away.</string>
+    <string name="problem_key_service_title">The volume key service stopped</string>
+    <string name="problem_key_service_text">Your volume keys work as usual. Tap to open FIVOLA and switch the service on again.</string>
+    <string name="problem_permission_title">FIVOLA lost a permission</string>
+    <string name="problem_permission_text">Your volume keys work as usual until you grant it again. Tap to open FIVOLA.</string>
+</resources>

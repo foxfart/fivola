@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The dark volume hint: a little lighter than the usual dark app background. -->
+<resources>
+    <color name="hint_background">#FF252B2B</color>
+    <color name="hint_outline">#FF3F4948</color>
+    <color name="hint_content">#FFDDE4E3</color>
+    <color name="hint_content_muted">#FFBEC9C8</color>
+    <color name="hint_bar">#FF80D5D4</color>
+    <color name="hint_track">#FF4A5554</color>
+    <color name="hint_warning">#FFFFB4AB</color>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="key_service_label">Teclas de volumen de FIVOLA</string>
+    <string name="key_service_description">Permite a FIVOLA interceptar las teclas de volumen mientras Spotify suena en un altavoz HEOS mediante Spotify Connect y ajustar en su lugar el volumen del altavoz en pasos finos. El servicio solo recibe pulsaciones de teclas. No puede ver el contenido de la pantalla y no graba nada. En cualquier otra situación, las teclas funcionan como siempre.</string>
+
+    <string name="volume_hint_mute">Silencio</string>
+    <string name="volume_hint_maximum">Máximo</string>
+    <string name="volume_hint_unreachable">Altavoz no disponible</string>
+    <string name="volume_hint_unreachable_text">Por ahora, las teclas de volumen funcionan como siempre</string>
+
+    <string name="tile_on">Ajuste fino activado</string>
+    <string name="tile_off">Desactivado</string>
+
+    <string name="problems_channel">Problemas</string>
+    <string name="problems_channel_description">Un único aviso cuando FIVOLA deja de funcionar, por ejemplo porque se ha retirado un permiso.</string>
+    <string name="problem_key_service_title">El servicio de las teclas de volumen se ha detenido</string>
+    <string name="problem_key_service_text">Tus teclas de volumen funcionan como siempre. Toca para abrir FIVOLA y volver a activar el servicio.</string>
+    <string name="problem_permission_title">FIVOLA ha perdido un permiso</string>
+    <string name="problem_permission_text">Tus teclas de volumen funcionan como siempre hasta que vuelvas a concederlo. Toca para abrir FIVOLA.</string>
+</resources>

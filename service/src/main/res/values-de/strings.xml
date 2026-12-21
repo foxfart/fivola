@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="key_service_label">FIVOLA Lautstärketasten</string>
+    <string name="key_service_description">Erlaubt FIVOLA, die Lautstärketasten abzufangen, solange Spotify per Spotify Connect auf einem HEOS-Lautsprecher spielt, und die Lautstärke stattdessen in feinen Schritten am Lautsprecher einzustellen. Der Dienst empfängt nur Tastendrücke. Er sieht keine Bildschirminhalte und zeichnet nichts auf. In allen anderen Situationen funktionieren die Tasten wie gewohnt.</string>
+
+    <string name="volume_hint_mute">Stumm</string>
+    <string name="volume_hint_maximum">Maximum</string>
+    <string name="volume_hint_unreachable">Lautsprecher nicht erreichbar</string>
+    <string name="volume_hint_unreachable_text">Die Lautstärketasten funktionieren vorerst wie gewohnt</string>
+
+    <string name="tile_on">Feine Schritte an</string>
+    <string name="tile_off">Aus</string>
+
+    <string name="problems_channel">Probleme</string>
+    <string name="problems_channel_description">Eine einzelne Nachricht, wenn FIVOLA nicht mehr funktioniert, zum Beispiel weil eine Berechtigung entzogen wurde.</string>
+    <string name="problem_key_service_title">Der Dienst für die Lautstärketasten wurde beendet</string>
+    <string name="problem_key_service_text">Deine Lautstärketasten funktionieren wie gewohnt. Tippe, um FIVOLA zu öffnen und den Dienst wieder einzuschalten.</string>
+    <string name="problem_permission_title">FIVOLA hat eine Berechtigung verloren</string>
+    <string name="problem_permission_text">Deine Lautstärketasten funktionieren wie gewohnt, bis du sie wieder erteilst. Tippe, um FIVOLA zu öffnen.</string>
+</resources>

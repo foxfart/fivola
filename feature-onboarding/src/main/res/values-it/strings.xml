@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="onboarding_step_of">Passaggio %1$d di %2$d</string>
+    <string name="onboarding_fix">Ripara la configurazione</string>
+    <string name="onboarding_fix_step_of">Ripara la configurazione: %1$d di %2$d</string>
+    <string name="onboarding_next">Avanti</string>
+    <string name="onboarding_continue">Continua</string>
+    <string name="onboarding_already_granted">Questa autorizzazione è già concessa.</string>
+    <string name="onboarding_skip">Salta</string>
+    <string name="onboarding_done">Fatto</string>
+    <string name="onboarding_pending">Non ancora</string>
+    <string name="onboarding_never_title">FIVOLA non potrà mai</string>
+    <string name="onboarding_never_outside">inviare nulla fuori dalla tua rete domestica</string>
+    <string name="onboarding_greyed_out">L’interruttore è in grigio</string>
+
+    <string name="onboarding_welcome_title">Regolazione fine del volume per Spotify Connect su HEOS</string>
+    <string name="onboarding_welcome_text">Quando Spotify suona su un altoparlante HEOS, i tasti del volume del telefono cambiano il volume a grandi salti. FIVOLA intercetta i tasti proprio in questa situazione e regola invece l’altoparlante a piccoli passi.</string>
+    <string name="onboarding_welcome_note">In tutte le altre situazioni il telefono funziona come sempre.</string>
+    <string name="onboarding_get_started">Iniziamo</string>
+
+    <string name="onboarding_network_title">Lascia che FIVOLA trovi i tuoi altoparlanti</string>
+    <string name="onboarding_network_text">FIVOLA comunica con i tuoi altoparlanti HEOS nella rete domestica.</string>
+    <string name="onboarding_network_nearby">Android chiama questa autorizzazione «Dispositivi nelle vicinanze» e chiede se FIVOLA può trovare i dispositivi vicini a te e connettersi a essi. FIVOLA la usa solo per raggiungere i tuoi altoparlanti HEOS.</string>
+    <string name="onboarding_network_never">connettersi a nulla fuori dalla tua rete domestica</string>
+    <string name="onboarding_network_button">Consenti l’accesso</string>
+    <string name="onboarding_network_denied">Senza questa autorizzazione FIVOLA non può raggiungere i tuoi altoparlanti. Puoi chiedere di nuovo oppure concederla nelle impostazioni dell’app, in Autorizzazioni.</string>
+    <string name="onboarding_network_dismissed">La richiesta è stata chiusa senza risposta. Tocca «Consenti l’accesso» per vederla di nuovo, oppure concedi l’autorizzazione nelle impostazioni dell’app.</string>
+    <string name="onboarding_ask_again">Chiedi di nuovo</string>
+    <string name="onboarding_open_app_settings">Apri le impostazioni dell’app</string>
+
+    <string name="onboarding_notifications_title">Lascia che FIVOLA veda dove suona Spotify</string>
+    <string name="onboarding_notifications_text">Android mostra quale app riproduce musica, e su quale dispositivo, solo alle app con accesso alle notifiche. FIVOLA lo usa per una sola cosa: accorgersi quando Spotify suona tramite Spotify Connect.</string>
+    <string name="onboarding_notifications_never_read">leggere, salvare o inviare le tue notifiche</string>
+    <string name="onboarding_notifications_never_other_apps">guardare app diverse da Spotify</string>
+    <string name="onboarding_notifications_button">Apri l’accesso alle notifiche</string>
+
+    <string name="onboarding_keys_title">Lascia che FIVOLA intercetti i tasti del volume</string>
+    <string name="onboarding_keys_text">Un servizio di accessibilità che riceve solo la pressione dei tasti. A ogni pressione decide se la gestisce FIVOLA o Android.</string>
+    <string name="onboarding_keys_never_screen">vedere il tuo schermo o ciò che digiti</string>
+    <string name="onboarding_keys_never_elsewhere">cambiare nulla mentre Spotify suona altrove</string>
+    <string name="onboarding_keys_button">Apri le impostazioni di accessibilità</string>
+
+    <string name="restricted_title">Consenti impostazioni con limitazioni</string>
+    <string name="restricted_text">Android blocca questo interruttore per le app installate da un file. Puoi sbloccarlo una volta per tutte:</string>
+    <string name="restricted_step_1">Apri Informazioni app con il pulsante qui sotto.</string>
+    <string name="restricted_step_2">Tocca il menu ⋮ in alto a destra.</string>
+    <string name="restricted_step_3">Tocca Consenti impostazioni con limitazioni e conferma.</string>
+    <string name="restricted_step_4">Torna qui e riprova.</string>
+    <string name="restricted_close">Chiudi</string>
+    <string name="restricted_open_app_info">Apri Informazioni app</string>
+
+    <string name="onboarding_find_title">Trova i tuoi altoparlanti</string>
+    <string name="onboarding_find_text">FIVOLA cerca altoparlanti HEOS nella tua rete Wi‑Fi.</string>
+    <string name="onboarding_find_searching">Ricerca in corso…</string>
+    <plurals name="onboarding_speakers_found">
+        <item quantity="one">%1$d altoparlante trovato</item>
+        <item quantity="many">%1$d di altoparlanti trovati</item>
+        <item quantity="other">%1$d altoparlanti trovati</item>
+    </plurals>
+    <string name="onboarding_find_nothing">Nessun risultato</string>
+    <string name="onboarding_find_same_wifi">Controlla che il telefono sia sulla stessa rete Wi‑Fi dei tuoi altoparlanti.</string>
+    <string name="onboarding_find_no_wifi">Nessuna rete Wi‑Fi</string>
+    <string name="onboarding_find_no_wifi_text">FIVOLA deve essere sulla stessa rete Wi‑Fi dei tuoi altoparlanti.</string>
+    <string name="onboarding_wifi_settings">Impostazioni Wi‑Fi</string>
+    <string name="onboarding_search_again">Cerca di nuovo</string>
+    <string name="onboarding_enter_ip">Inserisci l’indirizzo IP</string>
+
+    <string name="onboarding_try_title">Provalo</string>
+    <string name="onboarding_try_text">Riproduci qualcosa con Spotify su un altoparlante HEOS, poi premi un tasto del volume di questo telefono.</string>
+    <string name="onboarding_try_waiting">In attesa di Spotify Connect…</string>
+    <string name="onboarding_try_start_playback">In Spotify, avvia la riproduzione su un altoparlante HEOS</string>
+    <string name="onboarding_try_playing_on">Spotify suona su %1$s</string>
+    <string name="onboarding_try_via_connect">tramite Spotify Connect</string>
+    <string name="onboarding_try_press_key">Premi un tasto del volume</string>
+    <string name="onboarding_try_press_key_text">Su o giù, lo schermo può restare acceso</string>
+    <string name="onboarding_try_key_received">Tasto del volume ricevuto</string>
+    <string name="onboarding_try_key_received_text">FIVOLA ha regolato direttamente l’altoparlante</string>
+    <string name="onboarding_it_works">Funziona</string>
+    <string name="onboarding_volume_up_by">Volume alzato di %1$d, da %2$d a %3$d.</string>
+    <string name="onboarding_volume_down_by">Volume abbassato di %1$d, da %2$d a %3$d.</string>
+    <string name="onboarding_finish">Completa la configurazione</string>
+    <string name="onboarding_skip_try_later">Salta, prova più tardi</string>
+
+    <string name="onboarding_post_title">Ricevi un avviso se qualcosa smette di funzionare</string>
+    <string name="onboarding_post_text">FIVOLA mostra una sola notifica, e solo se il servizio dei tasti del volume si interrompe o se viene revocata un’autorizzazione. Nient’altro.</string>
+    <string name="onboarding_post_button">Consenti le notifiche</string>
+    <string name="onboarding_not_now">Non ora</string>
+</resources>

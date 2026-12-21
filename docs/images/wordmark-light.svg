@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="473" height="104" viewBox="0 -2 473 104" role="img" aria-label="FIVOLA">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <path fill="#161D1D" d="M0,0h55v12.5h-42v32h37v12.5h-37v43h-13zM75,0h13v100h-13zM100,0h14.5l27.5,79l27.5,-79h14.5l-35,100h-14zM314,0h13v87.5h39v12.5h-52zM424,0h14l35,100h-14.5z"/>
+  <path fill="none" stroke="#161D1D" stroke-width="13" d="M243,5.25a44.75,44.75 0 1,1 0,89.5a44.75,44.75 0 1,1 0,-89.5z"/>
+  <path fill="#006A6A" d="M381,73h11v27h-11zM396.5,48h11v52h-11zM412,23h11v77h-11z"/>
+</svg>

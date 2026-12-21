@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="onboarding_step_of">Step %1$d of %2$d</string>
+    <string name="onboarding_fix">Fix setup</string>
+    <string name="onboarding_fix_step_of">Fix setup: %1$d of %2$d</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_already_granted">This permission is already granted.</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_done">Done</string>
+    <string name="onboarding_pending">Not yet</string>
+    <string name="onboarding_never_title">FIVOLA never</string>
+    <string name="onboarding_never_outside">sends anything out of your home network</string>
+    <string name="onboarding_greyed_out">The switch is greyed out</string>
+
+    <string name="onboarding_welcome_title">Fine volume steps for Spotify Connect on HEOS</string>
+    <string name="onboarding_welcome_text">When Spotify plays on a HEOS speaker, your phone\'s volume keys change the volume in big jumps. FIVOLA catches the keys in exactly that situation and sets the speaker in small steps instead.</string>
+    <string name="onboarding_welcome_note">Your phone keeps working as usual in every other situation.</string>
+    <string name="onboarding_get_started">Get started</string>
+
+    <string name="onboarding_network_title">Let FIVOLA find your speakers</string>
+    <string name="onboarding_network_text">FIVOLA talks to your HEOS speakers in your home network.</string>
+    <string name="onboarding_network_nearby">Android calls this permission “Nearby devices” and asks whether FIVOLA may find and connect to devices near you. FIVOLA uses it only to reach your HEOS speakers.</string>
+    <string name="onboarding_network_never">connects to anything outside your home network</string>
+    <string name="onboarding_network_button">Allow access</string>
+    <string name="onboarding_network_denied">Without this permission, FIVOLA cannot reach your speakers. You can ask again, or allow it in the app settings under Permissions.</string>
+    <string name="onboarding_network_dismissed">The question was closed without an answer. Tap Allow access to see it again, or allow the permission in the app settings.</string>
+    <string name="onboarding_ask_again">Ask again</string>
+    <string name="onboarding_open_app_settings">Open app settings</string>
+
+    <string name="onboarding_notifications_title">Let FIVOLA see where Spotify plays</string>
+    <string name="onboarding_notifications_text">Android only shows which app plays music, and on which device, to apps with notification access. FIVOLA uses this for one thing: to notice when Spotify plays via Spotify Connect.</string>
+    <string name="onboarding_notifications_never_read">reads, stores or sends your notifications</string>
+    <string name="onboarding_notifications_never_other_apps">looks at apps other than Spotify</string>
+    <string name="onboarding_notifications_button">Open notification access</string>
+
+    <string name="onboarding_keys_title">Let FIVOLA catch the volume keys</string>
+    <string name="onboarding_keys_text">An accessibility service that only receives key presses. It decides per press whether FIVOLA handles it or Android does.</string>
+    <string name="onboarding_keys_never_screen">sees your screen or what you type</string>
+    <string name="onboarding_keys_never_elsewhere">changes anything while Spotify plays elsewhere</string>
+    <string name="onboarding_keys_button">Open accessibility settings</string>
+
+    <string name="restricted_title">Allow restricted settings</string>
+    <string name="restricted_text">Android locks this switch for apps installed from a file. You can unlock it once:</string>
+    <string name="restricted_numbered" translatable="false">%1$d. %2$s</string>
+    <string name="restricted_step_1">Open App info with the button below.</string>
+    <string name="restricted_step_2">Tap the menu ⋮ in the top right corner.</string>
+    <string name="restricted_step_3">Tap Allow restricted settings and confirm.</string>
+    <string name="restricted_step_4">Come back here and try again.</string>
+    <string name="restricted_close">Close</string>
+    <string name="restricted_open_app_info">Open App info</string>
+
+    <string name="onboarding_find_title">Find your speakers</string>
+    <string name="onboarding_find_text">FIVOLA looks for HEOS speakers in your Wi‑Fi network.</string>
+    <string name="onboarding_find_searching">Searching…</string>
+    <plurals name="onboarding_speakers_found">
+        <item quantity="one">%1$d speaker found</item>
+        <item quantity="other">%1$d speakers found</item>
+    </plurals>
+    <string name="onboarding_find_nothing">Nothing found</string>
+    <string name="onboarding_find_same_wifi">Check that your phone uses the same Wi‑Fi network as your speakers.</string>
+    <string name="onboarding_find_no_wifi">No Wi‑Fi</string>
+    <string name="onboarding_find_no_wifi_text">FIVOLA needs the same Wi‑Fi network as your speakers.</string>
+    <string name="onboarding_wifi_settings">Wi‑Fi settings</string>
+    <string name="onboarding_search_again">Search again</string>
+    <string name="onboarding_enter_ip">Enter IP address</string>
+
+    <string name="onboarding_try_title">Try it</string>
+    <string name="onboarding_try_text">Play something in Spotify on a HEOS speaker, then press a volume key on this phone.</string>
+    <string name="onboarding_try_waiting">Waiting for Spotify Connect…</string>
+    <string name="onboarding_try_start_playback">Start playback on a HEOS speaker in Spotify</string>
+    <string name="onboarding_try_playing_on">Spotify plays on %1$s</string>
+    <string name="onboarding_try_via_connect">via Spotify Connect</string>
+    <string name="onboarding_try_press_key">Press a volume key</string>
+    <string name="onboarding_try_press_key_text">Up or down, the screen can stay on</string>
+    <string name="onboarding_try_key_received">Volume key received</string>
+    <string name="onboarding_try_key_received_text">FIVOLA set the speaker directly</string>
+    <string name="onboarding_it_works">It works</string>
+    <string name="onboarding_it_works_level" translatable="false">%1$s · %2$d</string>
+    <string name="onboarding_volume_up_by">Volume up by %1$d, from %2$d to %3$d.</string>
+    <string name="onboarding_volume_down_by">Volume down by %1$d, from %2$d to %3$d.</string>
+    <string name="onboarding_finish">Finish setup</string>
+    <string name="onboarding_skip_try_later">Skip, try later</string>
+
+    <string name="onboarding_post_title">Get a message if something breaks</string>
+    <string name="onboarding_post_text">FIVOLA shows a single notification only if the volume key service stops or a permission is taken away. Nothing else.</string>
+    <string name="onboarding_post_button">Allow notifications</string>
+    <string name="onboarding_not_now">Not now</string>
+</resources>

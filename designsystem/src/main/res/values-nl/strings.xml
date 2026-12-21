@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="back">Terug</string>
+    <string name="save">Opslaan</string>
+    <string name="cancel">Annuleren</string>
+    <string name="manual_host_title">IP-adres invoeren</string>
+    <string name="manual_host_text">Het IP-adres van een van je HEOS-speakers, bijvoorbeeld uit je router. Elke speaker is goed.</string>
+    <string name="manual_host_label">IP-adres</string>
+    <string name="manual_host_invalid">Voer een adres uit je thuisnetwerk in, bijvoorbeeld 192.168.1.20.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="wordmark" translatable="false">FIVOLA</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="manual_host_title">Enter IP address</string>
+    <string name="manual_host_text">The IP address of one of your HEOS speakers, for example from your router. Any speaker will do.</string>
+    <string name="manual_host_label">IP address</string>
+    <string name="manual_host_placeholder" translatable="false">192.168.1.20</string>
+    <string name="manual_host_invalid">Enter an address from your home network, such as 192.168.1.20.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="back">Retour</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="manual_host_title">Saisir l’adresse IP</string>
+    <string name="manual_host_text">L’adresse IP de l’une de vos enceintes HEOS, par exemple depuis votre box ou votre routeur. N’importe quelle enceinte convient.</string>
+    <string name="manual_host_label">Adresse IP</string>
+    <string name="manual_host_invalid">Saisissez une adresse de votre réseau domestique, par exemple 192.168.1.20.</string>
+</resources>

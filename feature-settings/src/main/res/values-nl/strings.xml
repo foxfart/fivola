@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_save">Opslaan</string>
+    <string name="settings_cancel">Annuleren</string>
+
+    <string name="settings_section_volume">Volume</string>
+    <string name="settings_step">Stap per druk</string>
+    <string name="settings_step_helper">1 tot 10 van 100. Spotify zelf gebruikt ongeveer 6.</string>
+    <string name="settings_max">Maximaal volume</string>
+    <string name="settings_max_helper">Gehoorbescherming: FIVOLA zet het volume nooit hoger dan deze waarde.</string>
+
+    <string name="settings_section_feedback">Feedback</string>
+    <string name="settings_hint">Speaker en volume tonen</string>
+    <string name="settings_hint_text">Kleine aanwijzing bovenaan het scherm</string>
+    <string name="settings_hint_colors">Kleuren van de aanwijzing</string>
+    <string name="settings_hint_colors_contrast">Contrast (omgekeerd aan het apparaat)</string>
+    <string name="settings_hint_colors_system">Zoals het apparaat</string>
+    <string name="settings_vibration">Trillen bij elke stap</string>
+    <string name="settings_vibration_text">Een kort tikje per druk</string>
+
+    <string name="settings_section_screen_off">Scherm uit</string>
+    <string name="settings_screen_off">Ook als het scherm uit staat</string>
+    <string name="settings_screen_off_text">Werkt op geteste telefoons, maar Android garandeert het niet. Zet het uit als andere media-apps zich vreemd gedragen.</string>
+
+    <string name="settings_section_heos">HEOS-verbinding</string>
+    <string name="settings_connected_to">Verbonden met %1$s</string>
+    <string name="settings_connected_auto">%1$s · automatisch gevonden · %2$s</string>
+    <string name="settings_connected_manual">%1$s · handmatig ingesteld · %2$s</string>
+    <plurals name="settings_speakers">
+        <item quantity="one">%1$d speaker</item>
+        <item quantity="other">%1$d speakers</item>
+    </plurals>
+    <string name="settings_searching">Speakers zoeken…</string>
+    <string name="settings_nothing_found">Geen HEOS-speakers gevonden</string>
+    <string name="settings_nothing_found_text">FIVOLA heeft hetzelfde wifi-netwerk nodig als je speakers.</string>
+    <string name="settings_not_connected">Niet verbonden</string>
+    <string name="settings_not_connected_text">FIVOLA maakt verbinding terwijl Spotify via Spotify Connect speelt of de app open is.</string>
+    <string name="settings_enter_ip">IP-adres invoeren</string>
+    <string name="settings_enter_ip_text">Alleen als automatisch zoeken niet werkt</string>
+    <string name="settings_search_automatically">Automatisch zoeken</string>
+    <string name="settings_manual_host_in_use">Nu ingesteld: %1$s</string>
+
+    <string name="settings_section_advanced">Geavanceerd</string>
+    <string name="settings_repeat">Herhalen bij ingedrukt houden</string>
+    <string name="settings_repeat_text">Elke %1$d ms, na %2$d ms</string>
+    <string name="settings_repeat_delay">Starten na %1$d ms</string>
+    <string name="settings_repeat_interval">Herhalen elke %1$d ms</string>
+    <string name="settings_repeat_reset">Standaard herstellen</string>
+
+    <string name="settings_section_appearance">Weergave</string>
+    <string name="settings_theme">App-thema</string>
+    <string name="settings_theme_light">Licht</string>
+    <string name="settings_theme_dark">Donker</string>
+    <string name="settings_theme_system">Systeem (zoals het apparaat)</string>
+
+    <string name="settings_section_language">Taal</string>
+    <string name="settings_language">App-taal</string>
+    <string name="settings_language_system">Volgt de systeemtaal</string>
+
+    <string name="settings_section_permissions">Rechten</string>
+    <string name="settings_permission_network">Lokaal netwerk</string>
+    <string name="settings_permission_notifications">Toegang tot meldingen</string>
+    <string name="settings_permission_keys">Service voor de volumeknoppen</string>
+    <string name="settings_granted">Verleend</string>
+    <string name="settings_grant">Verlenen</string>
+    <string name="settings_run_setup">Instellen opnieuw starten</string>
+
+    <string name="settings_section_about">Over</string>
+    <string name="settings_about">FIVOLA %1$s</string>
+    <string name="settings_about_text">Vrije software, GPL-3.0-or-later · broncode, privacy, licenties</string>
+    <string name="settings_developer">Ontwikkelaar</string>
+    <string name="settings_developer_text">Technische details, toetslogboek en HEOS-console</string>
+
+    <string name="about_title">Over FIVOLA</string>
+    <string name="about_version">Versie</string>
+    <string name="about_developer_mode_on">De ontwikkelaarsmodus staat aan</string>
+    <string name="about_license">Licentie</string>
+    <string name="about_license_text">GPL-3.0-or-later. Je mag FIVOLA gebruiken, bestuderen, delen en aanpassen. Tik om de volledige tekst te lezen.</string>
+    <string name="about_source">Broncode</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_privacy_1">FIVOLA verzamelt geen gegevens en stuurt nergens iets naartoe.</string>
+    <string name="about_privacy_2">Het maakt alleen verbinding met HEOS-apparaten in je lokale netwerk.</string>
+    <string name="about_privacy_3">Toegang tot meldingen wordt alleen gebruikt om de lijst met actieve mediasessies te zien en of Spotify via Spotify Connect speelt. De inhoud van meldingen wordt niet gelezen, opgeslagen of verstuurd.</string>
+    <string name="about_privacy_titles">Om de juiste speaker te vinden, vergelijkt FIVOLA de titel en artiest die Spotify toont met wat je HEOS-speakers melden. Dat gebeurt alleen op de telefoon; titels worden niet opgeslagen of verstuurd. Mediasessies van andere apps worden niet gelezen.</string>
+    <string name="about_privacy_4">De toegankelijkheidsservice ontvangt alleen toetsaanslagen. Hij ziet geen scherminhoud en geen vensters.</string>
+    <string name="about_privacy_5">Instellingen worden alleen op de telefoon opgeslagen.</string>
+    <string name="about_privacy_6">Er zijn geen analyses, geen crashrapporten en geen advertenties.</string>
+    <string name="about_trademarks">Handelsmerken</string>
+    <string name="about_trademarks_text">Spotify, HEOS, Denon en Marantz zijn handelsmerken van hun respectieve eigenaren. FIVOLA is niet aan hen gelieerd en wordt niet door hen onderschreven of gesponsord.</string>
+    <string name="about_third_party">Licenties van derden</string>
+    <string name="about_third_party_text">Tik op een item om de licentie te lezen.</string>
+
+    <string name="developer_title">Ontwikkelaar</string>
+    <string name="developer_copy">Diagnose kopiëren</string>
+    <string name="developer_copied">Diagnose gekopieerd</string>
+    <string name="developer_turn_off">Ontwikkelaarsmodus uitzetten</string>
+    <string name="developer_decision">Huidige beslissing</string>
+    <string name="developer_spotify">Spotify-sessie</string>
+    <string name="developer_heos">HEOS-speakers en -groepen</string>
+    <string name="developer_key_log">Toetslogboek</string>
+    <string name="developer_console">HEOS-console</string>
+    <string name="developer_connect">Verbinden</string>
+    <string name="developer_disconnect">Verbreken</string>
+    <string name="developer_clear">Wissen</string>
+    <string name="developer_command">Opdracht</string>
+    <string name="developer_send">Versturen</string>
+</resources>

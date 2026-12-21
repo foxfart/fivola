@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="status_open_settings">Einstellungen</string>
+    <string name="status_footer">In allen anderen Situationen funktionieren deine Lautstärketasten wie gewohnt.</string>
+
+    <string name="status_label_active">Aktiv</string>
+    <string name="status_label_ready">Bereit</string>
+    <string name="status_label_off">Aus</string>
+    <string name="status_label_problem">Problem</string>
+
+    <string name="status_active_line">Spotify Connect auf HEOS</string>
+    <string name="status_single_speaker">Lautsprecher</string>
+    <plurals name="status_group_speakers">
+        <item quantity="one">Gruppe · %1$d Lautsprecher</item>
+        <item quantity="other">Gruppe · %1$d Lautsprecher</item>
+    </plurals>
+    <string name="status_volume_description">Lautstärke %1$d von %2$d</string>
+    <string name="status_volume_slider">Lautstärke</string>
+
+    <string name="status_waiting_title">Warte auf Spotify Connect</string>
+    <string name="status_waiting_text">Startet, sobald Spotify per Spotify Connect auf einem HEOS-Lautsprecher spielt.</string>
+    <string name="status_elsewhere_title">Spotify spielt woanders</string>
+    <string name="status_elsewhere_text">Spotify spielt auf einem Gerät, das nicht zu HEOS gehört.</string>
+    <string name="status_paused_title">Spotify ist pausiert</string>
+    <string name="status_paused_text">Die feinen Schritte sind wieder da, sobald Spotify auf einem HEOS-Lautsprecher weiterspielt.</string>
+    <string name="status_ambiguous_title">Mehr als ein Lautsprecher</string>
+    <string name="status_ambiguous_text">Mehrere Lautsprecher spielen denselben Titel. Deine Lautstärketasten funktionieren wie gewohnt.</string>
+    <string name="status_off_title">Feine Lautstärkeschritte sind aus</string>
+    <string name="status_off_text">Deine Lautstärketasten funktionieren immer wie gewohnt.</string>
+    <string name="status_connecting_title">Verbinde mit deinen Lautsprechern…</string>
+    <string name="status_connecting_text">Bis die Verbindung steht, funktionieren deine Lautstärketasten wie gewohnt.</string>
+
+    <string name="status_no_wifi_title">Kein WLAN</string>
+    <string name="status_same_wifi_text">FIVOLA braucht dasselbe WLAN wie deine Lautsprecher.</string>
+    <string name="status_no_speakers_title">Keine HEOS-Lautsprecher gefunden</string>
+    <string name="status_setup_incomplete_title">Einrichtung unvollständig</string>
+    <string name="status_setup_incomplete_text">%1$s fehlt.</string>
+    <string name="status_missing_local_network">Der Zugriff aufs lokale Netzwerk</string>
+    <string name="status_missing_notification_access">Der Benachrichtigungszugriff</string>
+    <string name="status_missing_key_service">Der Dienst für die Lautstärketasten</string>
+    <string name="status_key_service_title">Der Dienst für die Lautstärketasten läuft nicht</string>
+    <string name="status_key_service_text">Android hat ihn beendet. Schalte ihn in den Bedienungshilfen aus und wieder ein.</string>
+    <string name="status_connection_lost_title">Verbindung zu HEOS verloren</string>
+    <string name="status_connection_lost_text">Verbinde neu…</string>
+    <string name="status_unreachable_title">Lautsprecher nicht erreichbar</string>
+    <string name="status_unreachable_text">Die Lautstärketasten funktionieren vorerst wie gewohnt.</string>
+
+    <string name="status_action_wifi_settings">WLAN-Einstellungen</string>
+    <string name="status_action_search_again">Erneut suchen</string>
+    <string name="status_action_enter_ip">IP-Adresse eingeben</string>
+    <string name="status_action_continue_setup">Einrichtung fortsetzen</string>
+    <string name="status_action_accessibility_settings">Bedienungshilfen öffnen</string>
+
+    <string name="status_switch_title">Feine Lautstärkeschritte</string>
+    <string name="status_switch_text">Die Lautstärketasten nutzen feine Schritte, solange Spotify auf HEOS spielt.</string>
+    <string name="status_step_label">Schritt pro Tastendruck</string>
+    <string name="status_step_helper">Von 100. Andere Werte und ein Maximum in den Einstellungen.</string>
+    <string name="status_step_helper_other">Aktuell %1$d. Ändern kannst du das in den Einstellungen.</string>
+</resources>

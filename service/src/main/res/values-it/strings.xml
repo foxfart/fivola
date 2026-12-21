@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="key_service_label">Tasti del volume FIVOLA</string>
+    <string name="key_service_description">Consente a FIVOLA di intercettare i tasti del volume mentre Spotify suona su un altoparlante HEOS tramite Spotify Connect e di regolare invece il volume dell’altoparlante a piccoli passi. Il servizio riceve solo la pressione dei tasti. Non vede i contenuti dello schermo e non registra nulla. In tutte le altre situazioni i tasti funzionano come sempre.</string>
+
+    <string name="volume_hint_mute">Muto</string>
+    <string name="volume_hint_maximum">Massimo</string>
+    <string name="volume_hint_unreachable">Altoparlante non raggiungibile</string>
+    <string name="volume_hint_unreachable_text">Per ora i tasti del volume funzionano come sempre</string>
+
+    <string name="tile_on">Regolazione fine attiva</string>
+    <string name="tile_off">Disattivato</string>
+
+    <string name="problems_channel">Problemi</string>
+    <string name="problems_channel_description">Un solo messaggio quando FIVOLA smette di funzionare, ad esempio perché è stata revocata un’autorizzazione.</string>
+    <string name="problem_key_service_title">Il servizio dei tasti del volume si è interrotto</string>
+    <string name="problem_key_service_text">I tasti del volume funzionano come sempre. Tocca per aprire FIVOLA e riattivare il servizio.</string>
+    <string name="problem_permission_title">FIVOLA ha perso un’autorizzazione</string>
+    <string name="problem_permission_text">I tasti del volume funzionano come sempre finché non la concedi di nuovo. Tocca per aprire FIVOLA.</string>
+</resources>

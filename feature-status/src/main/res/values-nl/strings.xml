@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="status_open_settings">Instellingen</string>
+    <string name="status_footer">In alle andere situaties werken je volumeknoppen zoals gewoonlijk.</string>
+
+    <string name="status_label_active">Actief</string>
+    <string name="status_label_ready">Klaar</string>
+    <string name="status_label_off">Uit</string>
+    <string name="status_label_problem">Probleem</string>
+
+    <string name="status_active_line">Spotify Connect op HEOS</string>
+    <string name="status_single_speaker">Speaker</string>
+    <plurals name="status_group_speakers">
+        <item quantity="one">Groep · %1$d speaker</item>
+        <item quantity="other">Groep · %1$d speakers</item>
+    </plurals>
+    <string name="status_volume_description">Volume %1$d van %2$d</string>
+    <string name="status_volume_slider">Volume</string>
+
+    <string name="status_waiting_title">Wachten op Spotify Connect</string>
+    <string name="status_waiting_text">Start zodra Spotify via Spotify Connect op een HEOS-speaker speelt.</string>
+    <string name="status_elsewhere_title">Spotify speelt ergens anders</string>
+    <string name="status_elsewhere_text">Spotify speelt op een apparaat dat niet bij HEOS hoort.</string>
+    <string name="status_paused_title">Spotify is gepauzeerd</string>
+    <string name="status_paused_text">De fijne stappen zijn terug zodra Spotify verder speelt op een HEOS-speaker.</string>
+    <string name="status_ambiguous_title">Meer dan één speaker</string>
+    <string name="status_ambiguous_text">Meerdere speakers spelen hetzelfde nummer. Je volumeknoppen werken zoals gewoonlijk.</string>
+    <string name="status_off_title">Fijne volumestappen staan uit</string>
+    <string name="status_off_text">Je volumeknoppen werken altijd zoals gewoonlijk.</string>
+    <string name="status_connecting_title">Verbinden met je speakers…</string>
+    <string name="status_connecting_text">Tot de verbinding klaar is, werken je volumeknoppen zoals gewoonlijk.</string>
+
+    <string name="status_no_wifi_title">Geen wifi</string>
+    <string name="status_same_wifi_text">FIVOLA heeft hetzelfde wifi-netwerk nodig als je speakers.</string>
+    <string name="status_no_speakers_title">Geen HEOS-speakers gevonden</string>
+    <string name="status_setup_incomplete_title">Instellen niet voltooid</string>
+    <string name="status_setup_incomplete_text">%1$s ontbreekt.</string>
+    <string name="status_missing_local_network">Toegang tot het lokale netwerk</string>
+    <string name="status_missing_notification_access">Toegang tot meldingen</string>
+    <string name="status_missing_key_service">De service voor de volumeknoppen</string>
+    <string name="status_key_service_title">De service voor de volumeknoppen draait niet</string>
+    <string name="status_key_service_text">Android heeft hem gestopt. Zet hem uit en weer aan in de toegankelijkheidsinstellingen.</string>
+    <string name="status_connection_lost_title">Verbinding met HEOS verbroken</string>
+    <string name="status_connection_lost_text">Opnieuw verbinden…</string>
+    <string name="status_unreachable_title">Speaker niet bereikbaar</string>
+    <string name="status_unreachable_text">De volumeknoppen werken voorlopig zoals gewoonlijk.</string>
+
+    <string name="status_action_wifi_settings">Wifi-instellingen</string>
+    <string name="status_action_search_again">Opnieuw zoeken</string>
+    <string name="status_action_enter_ip">IP-adres invoeren</string>
+    <string name="status_action_continue_setup">Verder met instellen</string>
+    <string name="status_action_accessibility_settings">Toegankelijkheidsinstellingen openen</string>
+
+    <string name="status_switch_title">Fijne volumestappen</string>
+    <string name="status_switch_text">De volumeknoppen gebruiken fijne stappen terwijl Spotify op HEOS speelt.</string>
+    <string name="status_step_label">Stap per druk</string>
+    <string name="status_step_helper">Van 100. Andere waarden en een maximum in Instellingen.</string>
+    <string name="status_step_helper_other">Nu %1$d. Je kunt dit wijzigen in Instellingen.</string>
+</resources>

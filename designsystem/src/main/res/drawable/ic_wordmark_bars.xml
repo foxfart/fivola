@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- FIVOLA wordmark, part 2: rising volume bars, the left side of the "A". Same canvas as ic_wordmark_letters. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="85.14dp"
+    android:height="18.72dp"
+    android:viewportWidth="473"
+    android:viewportHeight="104">
+    <group android:translateY="2">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M381,73h11v27h-11z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M396.5,48h11v52h-11z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M412,23h11v77h-11z" />
+    </group>
+</vector>

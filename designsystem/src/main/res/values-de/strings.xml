@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="back">Zurück</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="manual_host_title">IP-Adresse eingeben</string>
+    <string name="manual_host_text">Die IP-Adresse eines deiner HEOS-Lautsprecher, zum Beispiel aus deinem Router. Jeder Lautsprecher geht.</string>
+    <string name="manual_host_label">IP-Adresse</string>
+    <string name="manual_host_invalid">Gib eine Adresse aus deinem Heimnetz ein, zum Beispiel 192.168.1.20.</string>
+</resources>

@@ -1,0 +1,25 @@
+# Gradle / build output
+.gradle/
+build/
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# Local machine configuration and secrets
+local.properties
+keystore.properties
+signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# The HEOS CLI Protocol Specification is copyrighted and must never be committed.
+*.pdf

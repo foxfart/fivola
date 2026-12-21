@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_cancel">Cancel</string>
+
+    <string name="settings_section_volume">Volume</string>
+    <string name="settings_step">Step per key press</string>
+    <string name="settings_step_helper">1 to 10 out of 100. Spotify itself uses about 6.</string>
+    <string name="settings_max">Maximum volume</string>
+    <string name="settings_max_helper">Hearing protection: FIVOLA never sets the volume above this value.</string>
+
+    <string name="settings_section_feedback">Feedback</string>
+    <string name="settings_hint">Show speaker and volume</string>
+    <string name="settings_hint_text">Small hint at the top of the screen</string>
+    <string name="settings_hint_colors">Colours of the hint</string>
+    <string name="settings_hint_colors_contrast">Contrast (opposite of the device)</string>
+    <string name="settings_hint_colors_system">Same as the device</string>
+    <string name="settings_vibration">Vibrate on every step</string>
+    <string name="settings_vibration_text">A short tick per key press</string>
+
+    <string name="settings_section_screen_off">Screen off</string>
+    <string name="settings_screen_off">Also with the screen off</string>
+    <string name="settings_screen_off_text">Works on tested phones, but Android does not guarantee it. Turn off if other media apps misbehave.</string>
+
+    <string name="settings_section_heos">HEOS connection</string>
+    <string name="settings_connected_to">Connected to %1$s</string>
+    <string name="settings_connected_auto">%1$s · found automatically · %2$s</string>
+    <string name="settings_connected_manual">%1$s · set manually · %2$s</string>
+    <plurals name="settings_speakers">
+        <item quantity="one">%1$d speaker</item>
+        <item quantity="other">%1$d speakers</item>
+    </plurals>
+    <string name="settings_searching">Searching for speakers…</string>
+    <string name="settings_nothing_found">No HEOS speakers found</string>
+    <string name="settings_nothing_found_text">FIVOLA needs the same Wi‑Fi network as your speakers.</string>
+    <string name="settings_not_connected">Not connected</string>
+    <string name="settings_not_connected_text">FIVOLA connects while Spotify plays via Spotify Connect or the app is open.</string>
+    <string name="settings_enter_ip">Enter IP address</string>
+    <string name="settings_enter_ip_text">Only if automatic search does not work</string>
+    <string name="settings_search_automatically">Search automatically</string>
+    <string name="settings_manual_host_in_use">Currently set to %1$s</string>
+
+    <string name="settings_section_advanced">Advanced</string>
+    <string name="settings_repeat">Repeat when holding a key</string>
+    <string name="settings_repeat_text">Every %1$d ms, after %2$d ms</string>
+    <string name="settings_repeat_delay">Start after %1$d ms</string>
+    <string name="settings_repeat_interval">Repeat every %1$d ms</string>
+    <string name="settings_repeat_reset">Reset to default</string>
+
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme">App theme</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System (same as the device)</string>
+
+    <string name="settings_section_language">Language</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_language_system">Follows the system language</string>
+
+    <string name="settings_section_permissions">Permissions</string>
+    <string name="settings_permission_network">Local network</string>
+    <string name="settings_permission_notifications">Notification access</string>
+    <string name="settings_permission_keys">Volume key service</string>
+    <string name="settings_granted">Granted</string>
+    <string name="settings_grant">Grant</string>
+    <string name="settings_run_setup">Run setup again</string>
+
+    <string name="settings_section_about">About</string>
+    <string name="settings_about">FIVOLA %1$s</string>
+    <string name="settings_about_text">Free software, GPL-3.0-or-later · source code, privacy, licenses</string>
+    <string name="settings_developer">Developer</string>
+    <string name="settings_developer_text">Technical details, key log and HEOS console</string>
+
+    <string name="about_title">About FIVOLA</string>
+    <string name="about_version">Version</string>
+    <string name="about_developer_mode_on">Developer mode is on</string>
+    <string name="about_copyright" translatable="false">Copyright</string>
+    <string name="about_copyright_text" translatable="false">© 2026 foxfart</string>
+    <string name="about_license">License</string>
+    <string name="about_license_text">GPL-3.0-or-later. You may use, study, share and change FIVOLA. Tap to read the full text.</string>
+    <string name="about_source">Source code</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_privacy_1">FIVOLA collects no data and sends nothing anywhere.</string>
+    <string name="about_privacy_2">It connects only to HEOS devices in your local network.</string>
+    <string name="about_privacy_3">Notification access is used only to see the list of active media sessions and whether Spotify plays via Spotify Connect. Notification contents are not read, stored or sent.</string>
+    <string name="about_privacy_titles">To find the right speaker, FIVOLA compares the title and artist that Spotify shows with what your HEOS speakers report. This happens on the phone only; titles are not stored or sent. Media sessions of other apps are not read.</string>
+    <string name="about_privacy_4">The accessibility service receives only key presses. It sees no screen content and no windows.</string>
+    <string name="about_privacy_5">Settings are stored on the phone only.</string>
+    <string name="about_privacy_6">There is no analytics, no crash reporting and no advertising.</string>
+    <string name="about_trademarks">Trademarks</string>
+    <string name="about_trademarks_text">Spotify, HEOS, Denon and Marantz are trademarks of their respective owners. FIVOLA is not affiliated with, endorsed or sponsored by them.</string>
+    <string name="about_third_party">Third-party licenses</string>
+    <string name="about_third_party_text">Tap an entry to read its license.</string>
+    <string name="about_lib_androidx" translatable="false">AndroidX (Activity, Core, Lifecycle, DataStore, Navigation 3, SplashScreen) · Apache License 2.0</string>
+    <string name="about_lib_compose" translatable="false">Jetpack Compose, Material 3 · Apache License 2.0</string>
+    <string name="about_lib_kotlin" translatable="false">Kotlin, kotlinx.coroutines, kotlinx.serialization · Apache License 2.0</string>
+    <string name="about_lib_okio" translatable="false">Okio, JSpecify, Guava ListenableFuture · Apache License 2.0</string>
+    <string name="about_lib_icons" translatable="false">Material Icons · Apache License 2.0</string>
+    <string name="about_lib_protobuf" translatable="false">Protocol Buffers (part of DataStore) · BSD 3-Clause License</string>
+    <string name="about_lib_lucide" translatable="false">Lucide icons · ISC License</string>
+    <string name="about_lib_feather" translatable="false">Feather icons (basis of the Lucide icons) · MIT License</string>
+
+    <string name="license_gpl_3_0" translatable="false">GNU General Public License 3.0</string>
+    <string name="license_apache_2_0" translatable="false">Apache License 2.0</string>
+    <string name="license_bsd_3_clause" translatable="false">BSD 3-Clause License</string>
+    <string name="license_isc" translatable="false">ISC License</string>
+    <string name="license_mit" translatable="false">MIT License</string>
+
+    <string name="developer_title">Developer</string>
+    <string name="developer_copy">Copy diagnostics</string>
+    <string name="developer_copied">Diagnostics copied</string>
+    <string name="developer_turn_off">Turn developer mode off</string>
+    <string name="developer_decision">Current decision</string>
+    <string name="developer_spotify">Spotify session</string>
+    <string name="developer_heos">HEOS speakers and groups</string>
+    <string name="developer_key_log">Key log</string>
+    <string name="developer_console">HEOS console</string>
+    <string name="developer_connect">Connect</string>
+    <string name="developer_disconnect">Disconnect</string>
+    <string name="developer_clear">Clear</string>
+    <string name="developer_command">Command</string>
+    <string name="developer_send">Send</string>
+</resources>

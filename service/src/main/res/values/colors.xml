@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!--
+  Colours of the on-screen volume hint. It floats above every app and is not part of the Compose
+  theme, so it uses fixed colours of FIVOLA's Petrol palette. These are the light ones, values-night has the
+  dark ones; which of them the hint uses is a setting. The outline sets it apart from apps whose
+  background has nearly the same colour.
+-->
+<resources>
+    <color name="hint_background">#FFE9EFEE</color>
+    <color name="hint_outline">#FFBEC9C8</color>
+    <color name="hint_content">#FF161D1D</color>
+    <color name="hint_content_muted">#FF3F4948</color>
+    <color name="hint_bar">#FF006A6A</color>
+    <color name="hint_track">#FFBEC9C8</color>
+    <color name="hint_warning">#FFBA1A1A</color>
+</resources>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="18 18 72 72" role="img" aria-label="FIVOLA app icon">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <circle cx="54" cy="54" r="36" fill="#006A6A"/>
+  <g transform="translate(33.76 32) scale(0.44)">
+    <path fill="#9CF1F0" d="M0,73h11v27h-11zM15.5,48h11v52h-11zM31,23h11v77h-11z"/>
+    <path fill="#FFFFFF" d="M43,0h14l35,100h-14.5z"/>
+  </g>
+</svg>

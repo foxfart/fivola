@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="status_open_settings">Ajustes</string>
+    <string name="status_footer">En cualquier otra situación, tus teclas de volumen funcionan como siempre.</string>
+
+    <string name="status_label_active">Activo</string>
+    <string name="status_label_ready">Listo</string>
+    <string name="status_label_off">Desactivado</string>
+    <string name="status_label_problem">Problema</string>
+
+    <string name="status_active_line">Spotify Connect en HEOS</string>
+    <string name="status_single_speaker">Altavoz</string>
+    <plurals name="status_group_speakers">
+        <item quantity="one">Grupo · %1$d altavoz</item>
+        <item quantity="many">Grupo · %1$d de altavoces</item>
+        <item quantity="other">Grupo · %1$d altavoces</item>
+    </plurals>
+    <string name="status_volume_description">Volumen %1$d de %2$d</string>
+    <string name="status_volume_slider">Volumen</string>
+
+    <string name="status_waiting_title">Esperando a Spotify Connect</string>
+    <string name="status_waiting_text">Se activa en cuanto Spotify suena en un altavoz HEOS mediante Spotify Connect.</string>
+    <string name="status_elsewhere_title">Spotify suena en otro sitio</string>
+    <string name="status_elsewhere_text">Spotify suena en un dispositivo que no forma parte de HEOS.</string>
+    <string name="status_paused_title">Spotify está en pausa</string>
+    <string name="status_paused_text">El ajuste fino vuelve en cuanto Spotify continúe en un altavoz HEOS.</string>
+    <string name="status_ambiguous_title">Más de un altavoz</string>
+    <string name="status_ambiguous_text">Varios altavoces reproducen la misma canción. Tus teclas de volumen funcionan como siempre.</string>
+    <string name="status_off_title">El ajuste fino del volumen está desactivado</string>
+    <string name="status_off_text">Tus teclas de volumen siempre funcionan de forma normal.</string>
+    <string name="status_connecting_title">Conectando con tus altavoces…</string>
+    <string name="status_connecting_text">Tus teclas de volumen funcionan como siempre hasta que la conexión esté lista.</string>
+
+    <string name="status_no_wifi_title">Sin Wi‑Fi</string>
+    <string name="status_same_wifi_text">FIVOLA necesita la misma red Wi‑Fi que tus altavoces.</string>
+    <string name="status_no_speakers_title">No se han encontrado altavoces HEOS</string>
+    <string name="status_setup_incomplete_title">Configuración incompleta</string>
+    <string name="status_setup_incomplete_text">Falta %1$s.</string>
+    <string name="status_missing_local_network">el acceso a la red local</string>
+    <string name="status_missing_notification_access">el acceso a las notificaciones</string>
+    <string name="status_missing_key_service">el servicio de las teclas de volumen</string>
+    <string name="status_key_service_title">El servicio de las teclas de volumen no está en ejecución</string>
+    <string name="status_key_service_text">Android lo ha detenido. Desactívalo y vuelve a activarlo en los ajustes de accesibilidad.</string>
+    <string name="status_connection_lost_title">Se ha perdido la conexión con HEOS</string>
+    <string name="status_connection_lost_text">Reconectando…</string>
+    <string name="status_unreachable_title">Altavoz no disponible</string>
+    <string name="status_unreachable_text">Por ahora, las teclas de volumen funcionan como siempre.</string>
+
+    <string name="status_action_wifi_settings">Ajustes de Wi‑Fi</string>
+    <string name="status_action_search_again">Buscar de nuevo</string>
+    <string name="status_action_enter_ip">Introducir dirección IP</string>
+    <string name="status_action_continue_setup">Continuar la configuración</string>
+    <string name="status_action_accessibility_settings">Abrir ajustes de accesibilidad</string>
+
+    <string name="status_switch_title">Ajuste fino del volumen</string>
+    <string name="status_switch_text">Las teclas de volumen usan pasos finos mientras Spotify suena en HEOS.</string>
+    <string name="status_step_label">Paso por pulsación</string>
+    <string name="status_step_helper">Sobre 100. Otros valores y un máximo en Ajustes.</string>
+    <string name="status_step_helper_other">Ahora %1$d. Puedes cambiarlo en Ajustes.</string>
+</resources>

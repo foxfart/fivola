@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="onboarding_step_of">Stap %1$d van %2$d</string>
+    <string name="onboarding_fix">Instellen herstellen</string>
+    <string name="onboarding_fix_step_of">Instellen herstellen: %1$d van %2$d</string>
+    <string name="onboarding_next">Volgende</string>
+    <string name="onboarding_continue">Doorgaan</string>
+    <string name="onboarding_already_granted">Dit recht is al verleend.</string>
+    <string name="onboarding_skip">Overslaan</string>
+    <string name="onboarding_done">Klaar</string>
+    <string name="onboarding_pending">Nog niet</string>
+    <string name="onboarding_never_title">FIVOLA zal nooit</string>
+    <string name="onboarding_never_outside">iets buiten je thuisnetwerk versturen</string>
+    <string name="onboarding_greyed_out">De schakelaar is grijs</string>
+
+    <string name="onboarding_welcome_title">Fijne volumestappen voor Spotify Connect op HEOS</string>
+    <string name="onboarding_welcome_text">Als Spotify op een HEOS-speaker speelt, veranderen de volumeknoppen van je telefoon het volume in grote sprongen. FIVOLA onderschept de knoppen precies in die situatie en stelt de speaker in plaats daarvan in kleine stappen in.</string>
+    <string name="onboarding_welcome_note">In alle andere situaties werkt je telefoon zoals gewoonlijk.</string>
+    <string name="onboarding_get_started">Aan de slag</string>
+
+    <string name="onboarding_network_title">Laat FIVOLA je speakers vinden</string>
+    <string name="onboarding_network_text">FIVOLA praat met je HEOS-speakers in je thuisnetwerk.</string>
+    <string name="onboarding_network_nearby">Android noemt dit recht ‘Apparaten in de buurt’ en vraagt of FIVOLA apparaten in je buurt mag vinden en er verbinding mee mag maken. FIVOLA gebruikt het alleen om je HEOS-speakers te bereiken.</string>
+    <string name="onboarding_network_never">verbinding maken met iets buiten je thuisnetwerk</string>
+    <string name="onboarding_network_button">Toegang toestaan</string>
+    <string name="onboarding_network_denied">Zonder dit recht kan FIVOLA je speakers niet bereiken. Je kunt het opnieuw laten vragen of het toestaan in de app-instellingen onder Rechten.</string>
+    <string name="onboarding_network_dismissed">De vraag is zonder antwoord gesloten. Tik op ‘Toegang toestaan’ om hem opnieuw te zien, of sta het recht toe in de app-instellingen.</string>
+    <string name="onboarding_ask_again">Opnieuw vragen</string>
+    <string name="onboarding_open_app_settings">App-instellingen openen</string>
+
+    <string name="onboarding_notifications_title">Laat FIVOLA zien waar Spotify speelt</string>
+    <string name="onboarding_notifications_text">Android laat alleen aan apps met toegang tot meldingen zien welke app muziek speelt en op welk apparaat. FIVOLA gebruikt dit voor één ding: merken wanneer Spotify via Spotify Connect speelt.</string>
+    <string name="onboarding_notifications_never_read">je meldingen lezen, opslaan of versturen</string>
+    <string name="onboarding_notifications_never_other_apps">naar andere apps dan Spotify kijken</string>
+    <string name="onboarding_notifications_button">Toegang tot meldingen openen</string>
+
+    <string name="onboarding_keys_title">Laat FIVOLA de volumeknoppen onderscheppen</string>
+    <string name="onboarding_keys_text">Een toegankelijkheidsservice die alleen toetsaanslagen ontvangt. Bij elke druk beslist hij of FIVOLA die afhandelt of Android.</string>
+    <string name="onboarding_keys_never_screen">je scherm of wat je typt zien</string>
+    <string name="onboarding_keys_never_elsewhere">iets veranderen terwijl Spotify ergens anders speelt</string>
+    <string name="onboarding_keys_button">Toegankelijkheidsinstellingen openen</string>
+
+    <string name="restricted_title">Beperkte instellingen toestaan</string>
+    <string name="restricted_text">Android vergrendelt deze schakelaar voor apps die vanuit een bestand zijn geïnstalleerd. Je kunt hem eenmalig ontgrendelen:</string>
+    <string name="restricted_step_1">Open App-info met de knop hieronder.</string>
+    <string name="restricted_step_2">Tik rechtsboven op het menu ⋮.</string>
+    <string name="restricted_step_3">Tik op Beperkte instellingen toestaan en bevestig.</string>
+    <string name="restricted_step_4">Kom hier terug en probeer het opnieuw.</string>
+    <string name="restricted_close">Sluiten</string>
+    <string name="restricted_open_app_info">App-info openen</string>
+
+    <string name="onboarding_find_title">Je speakers vinden</string>
+    <string name="onboarding_find_text">FIVOLA zoekt naar HEOS-speakers in je wifi-netwerk.</string>
+    <string name="onboarding_find_searching">Zoeken…</string>
+    <plurals name="onboarding_speakers_found">
+        <item quantity="one">%1$d speaker gevonden</item>
+        <item quantity="other">%1$d speakers gevonden</item>
+    </plurals>
+    <string name="onboarding_find_nothing">Niets gevonden</string>
+    <string name="onboarding_find_same_wifi">Controleer of je telefoon op hetzelfde wifi-netwerk zit als je speakers.</string>
+    <string name="onboarding_find_no_wifi">Geen wifi</string>
+    <string name="onboarding_find_no_wifi_text">FIVOLA heeft hetzelfde wifi-netwerk nodig als je speakers.</string>
+    <string name="onboarding_wifi_settings">Wifi-instellingen</string>
+    <string name="onboarding_search_again">Opnieuw zoeken</string>
+    <string name="onboarding_enter_ip">IP-adres invoeren</string>
+
+    <string name="onboarding_try_title">Probeer het uit</string>
+    <string name="onboarding_try_text">Speel in Spotify iets af op een HEOS-speaker en druk dan op een volumeknop van deze telefoon.</string>
+    <string name="onboarding_try_waiting">Wachten op Spotify Connect…</string>
+    <string name="onboarding_try_start_playback">Start in Spotify het afspelen op een HEOS-speaker</string>
+    <string name="onboarding_try_playing_on">Spotify speelt op %1$s</string>
+    <string name="onboarding_try_via_connect">via Spotify Connect</string>
+    <string name="onboarding_try_press_key">Druk op een volumeknop</string>
+    <string name="onboarding_try_press_key_text">Harder of zachter, het scherm mag aan blijven</string>
+    <string name="onboarding_try_key_received">Volumeknop ontvangen</string>
+    <string name="onboarding_try_key_received_text">FIVOLA heeft de speaker direct ingesteld</string>
+    <string name="onboarding_it_works">Het werkt</string>
+    <string name="onboarding_volume_up_by">Volume %1$d hoger, van %2$d naar %3$d.</string>
+    <string name="onboarding_volume_down_by">Volume %1$d lager, van %2$d naar %3$d.</string>
+    <string name="onboarding_finish">Instellen voltooien</string>
+    <string name="onboarding_skip_try_later">Overslaan, later proberen</string>
+
+    <string name="onboarding_post_title">Krijg een melding als er iets misgaat</string>
+    <string name="onboarding_post_text">FIVOLA toont alleen een melding als de service voor de volumeknoppen stopt of een recht wordt ingetrokken. Verder niets.</string>
+    <string name="onboarding_post_button">Meldingen toestaan</string>
+    <string name="onboarding_not_now">Niet nu</string>
+</resources>

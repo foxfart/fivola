@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="key_service_label">FIVOLA-volumeknoppen</string>
+    <string name="key_service_description">Laat FIVOLA de volumeknoppen onderscheppen terwijl Spotify via Spotify Connect op een HEOS-speaker speelt, en in plaats daarvan het volume van de speaker in kleine stappen instellen. De service ontvangt alleen toetsaanslagen. Hij ziet geen scherminhoud en neemt niets op. In alle andere situaties werken de knoppen zoals gewoonlijk.</string>
+
+    <string name="volume_hint_mute">Gedempt</string>
+    <string name="volume_hint_maximum">Maximum</string>
+    <string name="volume_hint_unreachable">Speaker niet bereikbaar</string>
+    <string name="volume_hint_unreachable_text">De volumeknoppen werken voorlopig zoals gewoonlijk</string>
+
+    <string name="tile_on">Fijne stappen aan</string>
+    <string name="tile_off">Uit</string>
+
+    <string name="problems_channel">Problemen</string>
+    <string name="problems_channel_description">Eén melding als FIVOLA niet meer werkt, bijvoorbeeld omdat een recht is ingetrokken.</string>
+    <string name="problem_key_service_title">De service voor de volumeknoppen is gestopt</string>
+    <string name="problem_key_service_text">Je volumeknoppen werken zoals gewoonlijk. Tik om FIVOLA te openen en de service weer aan te zetten.</string>
+    <string name="problem_permission_title">FIVOLA is een recht kwijt</string>
+    <string name="problem_permission_text">Je volumeknoppen werken zoals gewoonlijk totdat je het weer verleent. Tik om FIVOLA te openen.</string>
+</resources>

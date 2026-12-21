@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="onboarding_step_of">Étape %1$d sur %2$d</string>
+    <string name="onboarding_fix">Réparer la configuration</string>
+    <string name="onboarding_fix_step_of">Réparer la configuration\u00A0: %1$d sur %2$d</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_continue">Continuer</string>
+    <string name="onboarding_already_granted">Cette autorisation est déjà accordée.</string>
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_done">Terminé</string>
+    <string name="onboarding_pending">Pas encore</string>
+    <string name="onboarding_never_title">FIVOLA s’engage à ne jamais</string>
+    <string name="onboarding_never_outside">rien envoyer hors de votre réseau domestique</string>
+    <string name="onboarding_greyed_out">Le bouton est grisé</string>
+
+    <string name="onboarding_welcome_title">Réglage fin du volume pour Spotify Connect sur HEOS</string>
+    <string name="onboarding_welcome_text">Quand Spotify joue sur une enceinte HEOS, les touches de volume de votre téléphone changent le volume par grands sauts. FIVOLA intercepte les touches exactement dans cette situation et règle l’enceinte par petits pas à la place.</string>
+    <string name="onboarding_welcome_note">Dans toutes les autres situations, votre téléphone fonctionne comme d’habitude.</string>
+    <string name="onboarding_get_started">Commencer</string>
+
+    <string name="onboarding_network_title">Laissez FIVOLA trouver vos enceintes</string>
+    <string name="onboarding_network_text">FIVOLA communique avec vos enceintes HEOS sur votre réseau domestique.</string>
+    <string name="onboarding_network_nearby">Android appelle cette autorisation «\u00A0Appareils à proximité\u00A0» et demande si FIVOLA peut trouver les appareils proches de vous et s’y connecter. FIVOLA l’utilise uniquement pour joindre vos enceintes HEOS.</string>
+    <string name="onboarding_network_never">se connecter à quoi que ce soit hors de votre réseau domestique</string>
+    <string name="onboarding_network_button">Autoriser l’accès</string>
+    <string name="onboarding_network_denied">Sans cette autorisation, FIVOLA ne peut pas joindre vos enceintes. Vous pouvez la redemander ou l’accorder dans les paramètres de l’application, sous Autorisations.</string>
+    <string name="onboarding_network_dismissed">La demande a été fermée sans réponse. Appuyez sur «\u00A0Autoriser l’accès\u00A0» pour la revoir, ou accordez l’autorisation dans les paramètres de l’application.</string>
+    <string name="onboarding_ask_again">Redemander</string>
+    <string name="onboarding_open_app_settings">Ouvrir les paramètres de l’application</string>
+
+    <string name="onboarding_notifications_title">Laissez FIVOLA voir où joue Spotify</string>
+    <string name="onboarding_notifications_text">Android n’indique quelle application joue de la musique, et sur quel appareil, qu’aux applications ayant accès aux notifications. FIVOLA s’en sert pour une seule chose\u00A0: remarquer quand Spotify joue via Spotify Connect.</string>
+    <string name="onboarding_notifications_never_read">lire, enregistrer ni envoyer vos notifications</string>
+    <string name="onboarding_notifications_never_other_apps">regarder d’autres applications que Spotify</string>
+    <string name="onboarding_notifications_button">Ouvrir l’accès aux notifications</string>
+
+    <string name="onboarding_keys_title">Laissez FIVOLA intercepter les touches de volume</string>
+    <string name="onboarding_keys_text">Un service d’accessibilité qui reçoit uniquement les appuis sur les touches. À chaque appui, il décide si c’est FIVOLA ou Android qui s’en charge.</string>
+    <string name="onboarding_keys_never_screen">voir votre écran ni ce que vous tapez</string>
+    <string name="onboarding_keys_never_elsewhere">rien modifier pendant que Spotify joue ailleurs</string>
+    <string name="onboarding_keys_button">Ouvrir les paramètres d’accessibilité</string>
+
+    <string name="restricted_title">Autoriser les paramètres restreints</string>
+    <string name="restricted_text">Android verrouille ce bouton pour les applications installées à partir d’un fichier. Vous pouvez le déverrouiller une fois pour toutes\u00A0:</string>
+    <string name="restricted_step_1">Ouvrez Infos sur l’appli avec le bouton ci-dessous.</string>
+    <string name="restricted_step_2">Appuyez sur le menu ⋮ en haut à droite.</string>
+    <string name="restricted_step_3">Appuyez sur Autoriser les paramètres restreints et confirmez.</string>
+    <string name="restricted_step_4">Revenez ici et réessayez.</string>
+    <string name="restricted_close">Fermer</string>
+    <string name="restricted_open_app_info">Ouvrir Infos sur l’appli</string>
+
+    <string name="onboarding_find_title">Trouver vos enceintes</string>
+    <string name="onboarding_find_text">FIVOLA recherche les enceintes HEOS sur votre réseau Wi‑Fi.</string>
+    <string name="onboarding_find_searching">Recherche…</string>
+    <plurals name="onboarding_speakers_found">
+        <item quantity="one">%1$d enceinte trouvée</item>
+        <item quantity="many">%1$d d’enceintes trouvées</item>
+        <item quantity="other">%1$d enceintes trouvées</item>
+    </plurals>
+    <string name="onboarding_find_nothing">Aucun résultat</string>
+    <string name="onboarding_find_same_wifi">Vérifiez que votre téléphone est sur le même réseau Wi‑Fi que vos enceintes.</string>
+    <string name="onboarding_find_no_wifi">Pas de Wi‑Fi</string>
+    <string name="onboarding_find_no_wifi_text">FIVOLA doit être sur le même réseau Wi‑Fi que vos enceintes.</string>
+    <string name="onboarding_wifi_settings">Paramètres Wi‑Fi</string>
+    <string name="onboarding_search_again">Rechercher à nouveau</string>
+    <string name="onboarding_enter_ip">Saisir l’adresse IP</string>
+
+    <string name="onboarding_try_title">Essayez</string>
+    <string name="onboarding_try_text">Lancez quelque chose dans Spotify sur une enceinte HEOS, puis appuyez sur une touche de volume de ce téléphone.</string>
+    <string name="onboarding_try_waiting">En attente de Spotify Connect…</string>
+    <string name="onboarding_try_start_playback">Dans Spotify, lancez la lecture sur une enceinte HEOS</string>
+    <string name="onboarding_try_playing_on">Spotify joue sur %1$s</string>
+    <string name="onboarding_try_via_connect">via Spotify Connect</string>
+    <string name="onboarding_try_press_key">Appuyez sur une touche de volume</string>
+    <string name="onboarding_try_press_key_text">Plus fort ou moins fort, l’écran peut rester allumé</string>
+    <string name="onboarding_try_key_received">Touche de volume reçue</string>
+    <string name="onboarding_try_key_received_text">FIVOLA a réglé l’enceinte directement</string>
+    <string name="onboarding_it_works">Ça marche</string>
+    <string name="onboarding_volume_up_by">Volume augmenté de %1$d, de %2$d à %3$d.</string>
+    <string name="onboarding_volume_down_by">Volume baissé de %1$d, de %2$d à %3$d.</string>
+    <string name="onboarding_finish">Terminer la configuration</string>
+    <string name="onboarding_skip_try_later">Passer, essayer plus tard</string>
+
+    <string name="onboarding_post_title">Soyez prévenu en cas de problème</string>
+    <string name="onboarding_post_text">FIVOLA affiche une seule notification, uniquement si le service des touches de volume s’arrête ou si une autorisation est retirée. Rien d’autre.</string>
+    <string name="onboarding_post_button">Autoriser les notifications</string>
+    <string name="onboarding_not_now">Pas maintenant</string>
+</resources>

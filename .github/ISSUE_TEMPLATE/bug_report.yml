@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not include data from your home: no speaker or room names,
+        IP addresses, track titles or account names. Use "speaker A" and "speaker B" instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Play a song in Spotify on a HEOS speaker
+        2. Press volume up
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: fivola-version
+    attributes:
+      label: FIVOLA version
+      description: Settings → About FIVOLA → Version
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: e.g. Pixel 8a, Android 16
+    validations:
+      required: true
+  - type: input
+    id: heos
+    attributes:
+      label: HEOS devices and firmware
+      placeholder: e.g. Denon Home 150 and a group of two speakers, firmware 3.x
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        Optional. Turn on developer mode (Settings → About FIVOLA → tap the version seven times),
+        open Settings → Developer and tap "Copy diagnostics". The text contains no speaker names,
+        ids or addresses.
+      render: text

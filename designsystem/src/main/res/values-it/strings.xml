@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="back">Indietro</string>
+    <string name="save">Salva</string>
+    <string name="cancel">Annulla</string>
+    <string name="manual_host_title">Inserisci l’indirizzo IP</string>
+    <string name="manual_host_text">L’indirizzo IP di uno dei tuoi altoparlanti HEOS, ad esempio dal tuo router. Va bene qualsiasi altoparlante.</string>
+    <string name="manual_host_label">Indirizzo IP</string>
+    <string name="manual_host_invalid">Inserisci un indirizzo della tua rete domestica, ad esempio 192.168.1.20.</string>
+</resources>

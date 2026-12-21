@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="status_open_settings">Settings</string>
+    <string name="status_footer">In every other situation, your volume keys work as usual.</string>
+
+    <string name="status_label_active">Active</string>
+    <string name="status_label_ready">Ready</string>
+    <string name="status_label_off">Off</string>
+    <string name="status_label_problem">Problem</string>
+
+    <string name="status_active_line">Spotify Connect on HEOS</string>
+    <string name="status_single_speaker">Speaker</string>
+    <plurals name="status_group_speakers">
+        <item quantity="one">Group · %1$d speaker</item>
+        <item quantity="other">Group · %1$d speakers</item>
+    </plurals>
+    <string name="status_volume_of_max" translatable="false">/ %1$d</string>
+    <string name="status_volume_description">Volume %1$d of %2$d</string>
+    <string name="status_volume_slider">Volume</string>
+    <string name="status_now_playing" translatable="false">%1$s · %2$s</string>
+
+    <string name="status_waiting_title">Waiting for Spotify Connect</string>
+    <string name="status_waiting_text">Starts as soon as Spotify plays on a HEOS speaker via Spotify Connect.</string>
+    <string name="status_elsewhere_title">Spotify plays somewhere else</string>
+    <string name="status_elsewhere_text">Spotify plays on a device that is not part of HEOS.</string>
+    <string name="status_paused_title">Spotify is paused</string>
+    <string name="status_paused_text">Fine volume steps are back as soon as Spotify continues on a HEOS speaker.</string>
+    <string name="status_ambiguous_title">More than one speaker</string>
+    <string name="status_ambiguous_text">Several speakers play the same track. Your volume keys work as usual.</string>
+    <string name="status_off_title">Fine volume steps are off</string>
+    <string name="status_off_text">Your volume keys always work as usual.</string>
+    <string name="status_connecting_title">Connecting to your speakers…</string>
+    <string name="status_connecting_text">Your volume keys work as usual until the connection is ready.</string>
+
+    <string name="status_no_wifi_title">No Wi‑Fi</string>
+    <string name="status_same_wifi_text">FIVOLA needs the same Wi‑Fi network as your speakers.</string>
+    <string name="status_no_speakers_title">No HEOS speakers found</string>
+    <string name="status_setup_incomplete_title">Setup incomplete</string>
+    <string name="status_setup_incomplete_text">%1$s is missing.</string>
+    <string name="status_missing_local_network">Local network access</string>
+    <string name="status_missing_notification_access">Notification access</string>
+    <string name="status_missing_key_service">The volume key service</string>
+    <string name="status_key_service_title">The volume key service is not running</string>
+    <string name="status_key_service_text">Android stopped it. Switch it off and on again in the accessibility settings.</string>
+    <string name="status_connection_lost_title">Connection to HEOS lost</string>
+    <string name="status_connection_lost_text">Reconnecting…</string>
+    <string name="status_unreachable_title">Speaker not reachable</string>
+    <string name="status_unreachable_text">Volume keys work as usual for now.</string>
+
+    <string name="status_action_wifi_settings">Wi‑Fi settings</string>
+    <string name="status_action_search_again">Search again</string>
+    <string name="status_action_enter_ip">Enter IP address</string>
+    <string name="status_action_continue_setup">Continue setup</string>
+    <string name="status_action_accessibility_settings">Open accessibility settings</string>
+
+    <string name="status_switch_title">Fine volume steps</string>
+    <string name="status_switch_text">Volume keys use fine steps while Spotify plays on HEOS.</string>
+    <string name="status_step_label">Step per key press</string>
+    <string name="status_step_helper">Out of 100. Other values and a maximum in Settings.</string>
+    <string name="status_step_helper_other">Currently %1$d. Change it in Settings.</string>
+</resources>

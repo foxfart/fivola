@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="key_service_label">Touches de volume FIVOLA</string>
+    <string name="key_service_description">Permet à FIVOLA d’intercepter les touches de volume pendant que Spotify joue sur une enceinte HEOS via Spotify Connect, et de régler à la place le volume de l’enceinte par petits pas. Le service reçoit uniquement les appuis sur les touches. Il ne voit pas le contenu de l’écran et n’enregistre rien. Dans toutes les autres situations, les touches fonctionnent normalement.</string>
+
+    <string name="volume_hint_mute">Muet</string>
+    <string name="volume_hint_maximum">Maximum</string>
+    <string name="volume_hint_unreachable">Enceinte injoignable</string>
+    <string name="volume_hint_unreachable_text">Les touches de volume fonctionnent normalement pour l’instant</string>
+
+    <string name="tile_on">Réglage fin activé</string>
+    <string name="tile_off">Désactivé</string>
+
+    <string name="problems_channel">Problèmes</string>
+    <string name="problems_channel_description">Un seul message lorsque FIVOLA cesse de fonctionner, par exemple parce qu’une autorisation a été retirée.</string>
+    <string name="problem_key_service_title">Le service des touches de volume s’est arrêté</string>
+    <string name="problem_key_service_text">Vos touches de volume fonctionnent normalement. Appuyez pour ouvrir FIVOLA et réactiver le service.</string>
+    <string name="problem_permission_title">FIVOLA a perdu une autorisation</string>
+    <string name="problem_permission_text">Vos touches de volume fonctionnent normalement jusqu’à ce que vous l’accordiez à nouveau. Appuyez pour ouvrir FIVOLA.</string>
+</resources>

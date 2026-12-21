@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="onboarding_step_of">Schritt %1$d von %2$d</string>
+    <string name="onboarding_fix">Einrichtung reparieren</string>
+    <string name="onboarding_fix_step_of">Einrichtung reparieren: %1$d von %2$d</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_continue">Weiter</string>
+    <string name="onboarding_already_granted">Diese Berechtigung ist schon erteilt.</string>
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_done">Erledigt</string>
+    <string name="onboarding_pending">Noch nicht</string>
+    <string name="onboarding_never_title">FIVOLA wird nie</string>
+    <string name="onboarding_never_outside">etwas aus deinem Heimnetz hinausschicken</string>
+    <string name="onboarding_greyed_out">Der Schalter ist ausgegraut</string>
+
+    <string name="onboarding_welcome_title">Feine Lautstärkeschritte für Spotify Connect auf HEOS</string>
+    <string name="onboarding_welcome_text">Wenn Spotify auf einem HEOS-Lautsprecher spielt, ändern die Lautstärketasten deines Telefons die Lautstärke in großen Sprüngen. FIVOLA fängt die Tasten genau dann ab und stellt den Lautsprecher stattdessen in kleinen Schritten ein.</string>
+    <string name="onboarding_welcome_note">In allen anderen Situationen funktioniert dein Telefon wie gewohnt.</string>
+    <string name="onboarding_get_started">Los geht\'s</string>
+
+    <string name="onboarding_network_title">Lass FIVOLA deine Lautsprecher finden</string>
+    <string name="onboarding_network_text">FIVOLA spricht mit deinen HEOS-Lautsprechern in deinem Heimnetz.</string>
+    <string name="onboarding_network_nearby">Android nennt diese Berechtigung „Geräte in der Nähe“ und fragt, ob FIVOLA Geräte in deiner Nähe finden und sich mit ihnen verbinden darf. FIVOLA nutzt sie nur, um deine HEOS-Lautsprecher zu erreichen.</string>
+    <string name="onboarding_network_never">sich mit etwas außerhalb deines Heimnetzes verbinden</string>
+    <string name="onboarding_network_button">Zugriff erlauben</string>
+    <string name="onboarding_network_denied">Ohne diese Berechtigung erreicht FIVOLA deine Lautsprecher nicht. Du kannst noch einmal fragen lassen oder sie in den App-Einstellungen unter Berechtigungen erlauben.</string>
+    <string name="onboarding_network_dismissed">Die Abfrage wurde ohne Antwort geschlossen. Tippe auf „Zugriff erlauben“, um sie noch einmal zu sehen, oder erlaube die Berechtigung in den App-Einstellungen.</string>
+    <string name="onboarding_ask_again">Noch einmal fragen</string>
+    <string name="onboarding_open_app_settings">App-Einstellungen öffnen</string>
+
+    <string name="onboarding_notifications_title">Lass FIVOLA sehen, wo Spotify spielt</string>
+    <string name="onboarding_notifications_text">Android zeigt nur Apps mit Benachrichtigungszugriff, welche App Musik spielt und auf welchem Gerät. FIVOLA nutzt das für genau eine Sache: zu merken, wann Spotify per Spotify Connect spielt.</string>
+    <string name="onboarding_notifications_never_read">deine Benachrichtigungen lesen, speichern oder verschicken</string>
+    <string name="onboarding_notifications_never_other_apps">sich andere Apps als Spotify ansehen</string>
+    <string name="onboarding_notifications_button">Benachrichtigungszugriff öffnen</string>
+
+    <string name="onboarding_keys_title">Lass FIVOLA die Lautstärketasten abfangen</string>
+    <string name="onboarding_keys_text">Eine Bedienungshilfe, die nur Tastendrücke empfängt. Sie entscheidet bei jedem Druck, ob FIVOLA ihn übernimmt oder Android.</string>
+    <string name="onboarding_keys_never_screen">deinen Bildschirm oder deine Eingaben sehen</string>
+    <string name="onboarding_keys_never_elsewhere">etwas ändern, während Spotify woanders spielt</string>
+    <string name="onboarding_keys_button">Bedienungshilfen öffnen</string>
+
+    <string name="restricted_title">Eingeschränkte Einstellungen erlauben</string>
+    <string name="restricted_text">Android sperrt diesen Schalter für Apps, die aus einer Datei installiert wurden. Du kannst ihn einmalig freischalten:</string>
+    <string name="restricted_step_1">Öffne die App-Info mit dem Knopf unten.</string>
+    <string name="restricted_step_2">Tippe oben rechts auf das Menü ⋮.</string>
+    <string name="restricted_step_3">Tippe auf Eingeschränkte Einstellungen zulassen und bestätige.</string>
+    <string name="restricted_step_4">Komm hierher zurück und versuch es noch einmal.</string>
+    <string name="restricted_close">Schließen</string>
+    <string name="restricted_open_app_info">App-Info öffnen</string>
+
+    <string name="onboarding_find_title">Deine Lautsprecher finden</string>
+    <string name="onboarding_find_text">FIVOLA sucht HEOS-Lautsprecher in deinem WLAN.</string>
+    <string name="onboarding_find_searching">Suche läuft…</string>
+    <plurals name="onboarding_speakers_found">
+        <item quantity="one">%1$d Lautsprecher gefunden</item>
+        <item quantity="other">%1$d Lautsprecher gefunden</item>
+    </plurals>
+    <string name="onboarding_find_nothing">Nichts gefunden</string>
+    <string name="onboarding_find_same_wifi">Prüfe, ob dein Telefon im selben WLAN ist wie deine Lautsprecher.</string>
+    <string name="onboarding_find_no_wifi">Kein WLAN</string>
+    <string name="onboarding_find_no_wifi_text">FIVOLA braucht dasselbe WLAN wie deine Lautsprecher.</string>
+    <string name="onboarding_wifi_settings">WLAN-Einstellungen</string>
+    <string name="onboarding_search_again">Erneut suchen</string>
+    <string name="onboarding_enter_ip">IP-Adresse eingeben</string>
+
+    <string name="onboarding_try_title">Probier es aus</string>
+    <string name="onboarding_try_text">Spiel in Spotify etwas auf einem HEOS-Lautsprecher ab und drück dann eine Lautstärketaste an diesem Telefon.</string>
+    <string name="onboarding_try_waiting">Warte auf Spotify Connect…</string>
+    <string name="onboarding_try_start_playback">Starte in Spotify die Wiedergabe auf einem HEOS-Lautsprecher</string>
+    <string name="onboarding_try_playing_on">Spotify spielt auf %1$s</string>
+    <string name="onboarding_try_via_connect">per Spotify Connect</string>
+    <string name="onboarding_try_press_key">Drück eine Lautstärketaste</string>
+    <string name="onboarding_try_press_key_text">Lauter oder leiser, der Bildschirm darf an bleiben</string>
+    <string name="onboarding_try_key_received">Lautstärketaste empfangen</string>
+    <string name="onboarding_try_key_received_text">FIVOLA hat den Lautsprecher direkt eingestellt</string>
+    <string name="onboarding_it_works">Es funktioniert</string>
+    <string name="onboarding_volume_up_by">Lautstärke um %1$d erhöht, von %2$d auf %3$d.</string>
+    <string name="onboarding_volume_down_by">Lautstärke um %1$d verringert, von %2$d auf %3$d.</string>
+    <string name="onboarding_finish">Einrichtung abschließen</string>
+    <string name="onboarding_skip_try_later">Überspringen, später ausprobieren</string>
+
+    <string name="onboarding_post_title">Lass dich benachrichtigen, wenn etwas nicht mehr geht</string>
+    <string name="onboarding_post_text">FIVOLA zeigt nur dann eine einzelne Benachrichtigung, wenn der Dienst für die Lautstärketasten stoppt oder eine Berechtigung entzogen wird. Sonst nichts.</string>
+    <string name="onboarding_post_button">Benachrichtigungen erlauben</string>
+    <string name="onboarding_not_now">Nicht jetzt</string>
+</resources>
