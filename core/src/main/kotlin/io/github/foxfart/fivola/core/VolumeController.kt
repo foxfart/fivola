@@ -35,7 +35,10 @@ sealed interface VolumeFeedback {
         val level: Int,
         val atLimit: Boolean,
         val previousLevel: Int = level,
-    ) : VolumeFeedback
+    ) : VolumeFeedback {
+        /** True if the press moved the volume; false at the maximum (or above it) and at 0. */
+        val moved: Boolean get() = level != previousLevel
+    }
     data class Failed(val target: VolumeTarget, val error: Throwable) : VolumeFeedback
 }
 
@@ -70,9 +73,14 @@ class VolumeController(
 
     /**
      * Handles one key press for [target], whose last known level is [knownLevel].
-     * Returns the level the controller is now heading for.
+     * Returns the change, with the level the controller is now heading for.
      */
-    fun press(direction: VolumeDirection, target: VolumeTarget, knownLevel: Int, settings: VolumeSettings): Int {
+    fun press(
+        direction: VolumeDirection,
+        target: VolumeTarget,
+        knownLevel: Int,
+        settings: VolumeSettings,
+    ): VolumeFeedback.Changed {
         val level: Int
         val base: Int
         synchronized(lock) {
@@ -103,8 +111,7 @@ class VolumeController(
         }
         val atLimit = (direction == VolumeDirection.UP && level >= settings.maxLevel) ||
             (direction == VolumeDirection.DOWN && level == 0)
-        _feedback.tryEmit(VolumeFeedback.Changed(target, level, atLimit, previousLevel = base))
-        return level
+        return VolumeFeedback.Changed(target, level, atLimit, previousLevel = base).also { _feedback.tryEmit(it) }
     }
 
     /** Forgets the current burst, e.g. when interception stops. */

@@ -60,6 +60,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * @param spotify what Spotify is doing on this phone.
  * @param notificationAccess whether FIVOLA may read the media sessions.
  * @param localNetwork the current Wi-Fi or Ethernet network as an opaque id, null without one.
+ * @param screenOn whether the screen is on; a held key repeats only then.
  */
 class InterceptionEngine(
     private val scope: CoroutineScope,
@@ -70,6 +71,7 @@ class InterceptionEngine(
     private val notificationAccess: StateFlow<Boolean>,
     localNetwork: StateFlow<String?>,
     initialPermissions: SystemPermissions,
+    screenOn: () -> Boolean = { true },
     connectionLingerMs: Long = DEFAULT_CONNECTION_LINGER_MS,
     private val connectionLostAfterMs: Long = DEFAULT_CONNECTION_LOST_AFTER_MS,
     private val probeIntervalMs: Long = DEFAULT_PROBE_INTERVAL_MS,
@@ -108,6 +110,7 @@ class InterceptionEngine(
         decide = ::currentDecision,
         volumeSettings = { settings.value.volume },
         repeatSettings = { settings.value.repeat },
+        screenOn = screenOn,
         clock = clock,
     )
 
@@ -377,6 +380,12 @@ class InterceptionEngine(
 
     /** The screen turned on: reconnect right away so the first key press already works. */
     fun onScreenOn() = heos.reconnectNow()
+
+    /**
+     * The screen turned off: the key service does not get the release of a held key any more, so
+     * the key must not go on repeating.
+     */
+    fun onScreenOff() = keyHandler.stopRepeating()
 
     /** A screen of the app became visible; it shows live data, so HEOS is connected meanwhile. */
     fun onUiStarted() = visibleScreens.update { it + 1 }

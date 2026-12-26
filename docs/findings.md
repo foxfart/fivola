@@ -140,6 +140,10 @@ unless noted.
 - Key events injected with `adb shell input keyevent` or the emulator console do not pass through
   accessibility key filtering, so volume key interception can only be tested on a real phone.
 - `uiautomator dump` temporarily unbinds accessibility services; do not use it while testing keys.
+- **The release of a key can get lost.** When the screen turns off while a volume key is held, the
+  accessibility service has received the key-down but never gets the key-up: Android filters keys through
+  accessibility services only while the device is interactive. Reproduced on a real phone: a repeat that
+  waits for the key-up runs on without end. FIVOLA therefore repeats a held key only while the screen is on.
 
 ### Screen off: remote-volume media session
 
@@ -207,6 +211,7 @@ with Android 17. Scenarios are those of the [device test protocol](device-test-p
 | 13 | Unsigned APK; the build needs `ANDROID_HOME` or `local.properties` | pass |
 | 14–17 | As expected | pass |
 | 18–21 | As expected (run on 2026-12-20) | pass |
+| 22 | As expected (run on 2026-12-26) | pass |
 
 ## Open questions
 

@@ -92,6 +92,24 @@ class InterceptionEngineTest {
     }
 
     @Test
+    fun `a held key stops when the screen turns off and single steps still work`() = runTest {
+        val engine = engine()
+        spotify.value = spotifyRemote()
+        heos.connected(heosSystem(LIVING_ROOM, volume = 20))
+
+        engine.onVolumeKeyDown(VolumeDirection.UP, 0)
+        runCurrent()
+        engine.onScreenOff() // the key-up never arrives
+        advanceTimeBy(60_000)
+        assertEquals(listOf(livingRoom to 21), heos.volumeCommands)
+
+        heos.connected(heosSystem(LIVING_ROOM, volume = 21))
+        engine.onRemoteAdjust(VolumeDirection.UP)
+        runCurrent()
+        assertEquals(listOf(livingRoom to 21, livingRoom to 22), heos.volumeCommands)
+    }
+
+    @Test
     fun `passes key through when the target speaker is ambiguous`() = runTest {
         val engine = engine()
         spotify.value = spotifyRemote()

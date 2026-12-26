@@ -27,5 +27,6 @@ Record the date, phone, Android version and FIVOLA version at the top of each ru
 | 19 | As 18, then move one phone's playback to a computer or pause it | That phone no longer changes any HEOS speaker; the other one is not affected |
 | 20 | As 18, both play the same track | No wrong speaker: keys work as usual on both phones until the tracks differ |
 | 21 | Set the speaker above the maximum volume in the HEOS app, then press "volume down", or tap the right end of the slider | Volume goes straight to the maximum |
+| 22 | Set a low maximum volume, hold "volume up", turn the screen off with the power key, then release both; repeat with "volume down" | The volume stops when the screen turns off, no further vibration; single presses still work with the screen off and on |
 
 Findings from real devices go to [findings.md](findings.md).
