@@ -7,7 +7,10 @@ import io.github.foxfart.fivola.core.Scenarios.OFFICE
 import io.github.foxfart.fivola.core.Scenarios.system
 import io.github.foxfart.fivola.heos.HeosSystemState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.roundToInt
+import kotlin.random.Random
 
 class MaxLevelResolverTest {
 
@@ -32,19 +35,23 @@ class MaxLevelResolverTest {
     }
 
     @Test
-    fun `a group may rise by the room of the speaker closest to its maximum`() {
-        assertEquals(35, resolve(grouped(group = 30, livingRoom = 30, kitchen = 20)))
+    fun `a group rises until the first speaker reaches its maximum`() {
+        // At 34, the kitchen gets to 20 + 80 * 4 / 70 = 24.6, which HEOS rounds to 25.
+        assertEquals(34, resolve(grouped(group = 30, livingRoom = 30, kitchen = 20)))
+        assertEquals(40, resolve(grouped(group = 30, livingRoom = 30, kitchen = 5), SpeakerMaximums(40)))
+        assertEquals(35, resolve(grouped(group = 34, livingRoom = 34, kitchen = 24)))
     }
 
     @Test
-    fun `the group level does not have to be the one of the loudest speaker`() {
-        assertEquals(30, resolve(grouped(group = 25, livingRoom = 30, kitchen = 20)))
+    fun `a group does not rise when one speaker is at its maximum`() {
+        assertEquals(30, resolve(grouped(group = 30, livingRoom = 30, kitchen = 25)))
+        assertEquals(100, resolve(grouped(group = 100, livingRoom = 100, kitchen = 100), SpeakerMaximums(100)))
     }
 
     @Test
-    fun `a group comes down by as much as a speaker is above its maximum`() {
+    fun `a group comes down until a speaker above its maximum is at it`() {
         assertEquals(27, resolve(grouped(group = 30, livingRoom = 30, kitchen = 28)))
-        assertEquals(0, resolve(grouped(group = 10, livingRoom = 10, kitchen = 90), maximums.copy(default = 5)))
+        assertEquals(5, resolve(grouped(group = 90, livingRoom = 10, kitchen = 90), maximums.copy(default = 5)))
     }
 
     @Test
@@ -64,36 +71,84 @@ class MaxLevelResolverTest {
 
     @Test
     fun `levels that arrive one by one do not raise the maximum`() {
-        assertEquals(35, resolve(grouped(group = 30, livingRoom = 30, kitchen = 20)))
+        assertEquals(34, resolve(grouped(group = 30, livingRoom = 30, kitchen = 20)))
         now += 5_000
-        assertEquals(35, resolve(grouped(group = 34, livingRoom = 30, kitchen = 20)))
+        assertEquals(34, resolve(grouped(group = 33, livingRoom = 30, kitchen = 20)))
+        now += 5
+        assertEquals(34, resolve(grouped(group = 33, livingRoom = 33, kitchen = 20)))
+        now += 5
+        assertEquals(34, resolve(grouped(group = 33, livingRoom = 33, kitchen = 23)))
+    }
+
+    @Test
+    fun `a group level that arrives before the members does not lower the maximum`() {
+        resolve(grouped(group = 30, livingRoom = 30, kitchen = 20))
+        now += 5_000
+        assertEquals(34, resolve(grouped(group = 5, livingRoom = 30, kitchen = 20)))
+    }
+
+    @Test
+    fun `down and up again in one go does not take a quiet speaker above its maximum`() {
+        assertEquals(34, resolve(grouped(group = 30, livingRoom = 30, kitchen = 20)))
+        now += 5_000
+        // Now the speakers are only 3 apart, so the kitchen reaches 25 earlier.
+        assertEquals(27, resolve(grouped(group = 9, livingRoom = 9, kitchen = 6)))
         now += 100
-        assertEquals(35, resolve(grouped(group = 34, livingRoom = 34, kitchen = 20)))
-        now += 100
-        assertEquals(35, resolve(grouped(group = 34, livingRoom = 34, kitchen = 24)))
-        now += 1_000
-        assertEquals(35, resolve(grouped(group = 34, livingRoom = 34, kitchen = 24)))
+        assertEquals(27, resolve(grouped(group = 27, livingRoom = 27, kitchen = 25)))
+    }
+
+    @Test
+    fun `no speaker gets above its maximum, whatever the volume does`() {
+        val random = Random(1)
+        repeat(2_000) {
+            val maximums = SpeakerMaximums(random.nextInt(5, 60), mapOf(LIVING_ROOM to random.nextInt(5, 101)))
+            var livingRoom = random.nextInt(0, maximums.of(LIVING_ROOM) + 1)
+            var kitchen = random.nextInt(0, maximums.of(KITCHEN) + 1)
+            repeat(30) {
+                val group = maxOf(livingRoom, kitchen)
+                val maxLevel = resolve(grouped(group, livingRoom, kitchen), maximums)
+                val wanted = random.nextInt(0, 101).coerceAtMost(maxLevel)
+                livingRoom = heosLevel(livingRoom, group, wanted)
+                kitchen = heosLevel(kitchen, group, wanted)
+                assertTrue("living room $livingRoom, $maximums", livingRoom <= maximums.of(LIVING_ROOM))
+                assertTrue("kitchen $kitchen, $maximums", kitchen <= maximums.of(KITCHEN))
+                now += if (random.nextBoolean()) 100 else 5_000
+            }
+        }
+    }
+
+    /** What HEOS makes of a member at [level] when its group goes from [from] to [to] (docs/findings.md). */
+    private fun heosLevel(level: Int, from: Int, to: Int): Int = when {
+        to < from -> (level.toDouble() * to / from).roundToInt()
+        to > from -> (level + (100.0 - level) * (to - from) / (100 - from)).roundToInt()
+        else -> level
+    }
+
+    @Test
+    fun `the simulated group behaves like the measured one`() {
+        assertEquals(listOf(14, 12, 13), listOf(heosLevel(1, 8, 20), heosLevel(1, 10, 20), heosLevel(2, 9, 19)))
+        assertEquals(listOf(14, 12, 3), listOf(heosLevel(15, 20, 19), heosLevel(14, 19, 16), heosLevel(10, 15, 5)))
     }
 
     @Test
     fun `a change on one speaker counts once the levels have settled`() {
         resolve(grouped(group = 30, livingRoom = 30, kitchen = 20))
-        val turnedDown = grouped(group = 30, livingRoom = 30, kitchen = 10)
+        val turnedDown = grouped(group = 30, livingRoom = 30, kitchen = 5)
         now += 5_000
-        assertEquals(35, resolve(turnedDown))
+        assertEquals(34, resolve(turnedDown))
         now += 999
-        assertEquals(35, resolve(turnedDown))
+        assertEquals(34, resolve(turnedDown))
         now += 1
         assertEquals(40, resolve(turnedDown))
     }
 
     @Test
     fun `settled levels count even if the next change comes before the next look`() {
-        resolve(grouped(group = 30, livingRoom = 30, kitchen = 10))
+        resolve(grouped(group = 30, livingRoom = 30, kitchen = 20))
         now += 5_000
-        resolve(grouped(group = 30, livingRoom = 30, kitchen = 22))
+        assertEquals(34, resolve(grouped(group = 30, livingRoom = 30, kitchen = 5)))
         now += 5_000
-        assertEquals(33, resolve(grouped(group = 31, livingRoom = 30, kitchen = 22)))
+        assertEquals(40, resolve(grouped(group = 31, livingRoom = 30, kitchen = 5)))
     }
 
     @Test

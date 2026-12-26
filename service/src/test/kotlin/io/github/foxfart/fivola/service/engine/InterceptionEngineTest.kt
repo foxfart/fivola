@@ -366,10 +366,10 @@ class InterceptionEngineTest {
         heos.connected(system(livingRoom = 30, kitchen = 20))
         engine.setVolume(90)
         runCurrent()
-        assertEquals(group to 35, heos.volumeCommands.last())
+        assertEquals(group to 34, heos.volumeCommands.last())
 
         // Turned down elsewhere: the state shows the new maximum without a key press.
-        heos.system.value = system(livingRoom = 30, kitchen = 10)
+        heos.system.value = system(livingRoom = 30, kitchen = 5)
         advanceTimeBy(MaxLevelResolver.DEFAULT_SETTLE_MS + 1)
         assertEquals(Decision.Intercept(group, 30, maxLevel = 40), engine.decision.value)
     }

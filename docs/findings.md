@@ -98,9 +98,19 @@ testing are left out on purpose; values in examples are invented.
 - **Volume commands are confirmed by an event.** With change events registered, `player/set_volume`
   is answered with `success` and, within the same millisecond, `event/player_volume_changed` for
   that pid, sent to the connection that issued the command as well; also when the level did not change.
-- **Group volume:** the HEOS app shows the level of the loudest member as the volume of the group. The
-  spec only gives the range 0–100. FIVOLA therefore limits a group by the member that has the least room
-  left up to its own maximum, whatever the way HEOS spreads a new group level over the members.
+- **The volume of a group is the level of its loudest member.** The spec only gives the range 0–100.
+  Setting one member's volume changes the group level only if the loudest level changes.
+- **`group/set_volume` keeps proportions, not differences**, and rounds to whole levels. Measured with an
+  AVR and a Denon Home speaker, playback stopped:
+  - Down: each member keeps its share of the group level. 20/15 set to 19, 16 and 10 gives 19/14, 16/12
+    and 10/8. At 0 all members are at 0 and rise together from there.
+  - Up: each member keeps its share of the way to 100, so quieter members rise a little more. 8/1 set to
+    20 gives 20/14, 10/1 set to 20 gives 20/12. In steps of 1, all members rise by 1.
+  - So turning a group down and up again brings its members closer together: 15/10 set to 5 and back to
+    15 gives 15/13.
+- `group/set_volume` sends `group_volume_changed` and then `player_volume_changed` for every member whose
+  level changes, usually within about 10 ms (once 74 ms). The second copy of a member's event came up to
+  0.6 s later.
 - **Each `player_volume_changed` event usually arrives twice** with the same level. Handle idempotently.
 - `player_now_playing_progress` arrives about once per second while playing. Ignore it.
 
@@ -218,7 +228,4 @@ with Android 17. Scenarios are those of the [device test protocol](device-test-p
 
 ## Open questions
 
-- How does `group/set_volume` spread a new level over members with different levels: the same difference
-  for each, or in proportion? Does it send `player_volume_changed` for every member, like a change made
-  by Spotify? The maximum of a group relies on these events.
 - Is a speaker that HEOS powers on via a smart plug announced with `players_changed`?

@@ -12,15 +12,18 @@ data class SpeakerMaximums(val default: Int, val byPid: Map<Int, Int> = emptyMap
  * Finds the highest level that may be set on a target right now.
  *
  * For a single speaker that is its maximum. A group has one level for speakers that may have
- * different maximums and play at different levels, and the HEOS CLI specification does not say how
- * a new group level is spread over the members. The maximum of a group therefore comes from the
- * member with the least room left: the group may rise by as much as that speaker may still rise.
- * If a member is above its own maximum, the maximum of the group is lower than its current level
- * by the same amount.
+ * different maximums and play at different levels: the level of its loudest member. The maximum of
+ * a group is the highest level at which no member gets above its own maximum. How HEOS spreads a
+ * new group level over the members was measured on real devices (docs/findings.md):
  *
- * While a group's volume changes, the new levels of the group and its members arrive one by one.
- * Calculating with a mix of old and new levels could allow too much, so the maximum stays as it
- * is until the levels have not changed for [settleMs].
+ * - Down: every member keeps its share of the group level, so all reach 0 together.
+ * - Up: every member keeps its share of the way to 100, so quieter members rise a little more than
+ *   the group. Turning a group down and up again therefore brings its members closer together, and
+ *   its maximum can become lower.
+ *
+ * While a group's volume changes, the new levels of the group and its members arrive one by one,
+ * some of them twice. A mix of old and new levels could allow too much, so the maximum can only
+ * become lower until the levels have not changed for [settleMs].
  *
  * [resolve] must be called on every change of its inputs, and may be called at any time from any
  * thread; it never waits for anything slow.
@@ -60,17 +63,23 @@ class MaxLevelResolver(
         val next = when {
             before == null -> Known(gid, maximums, levels, changedAt = null, maxLevel = calculate(levels, maximums))
             // The last levels had settled before this change, so they are the ones to calculate with.
-            levels != before.levels -> before.copy(
-                levels = levels,
-                changedAt = now,
-                maxLevel = if (before.isSettled(now)) calculate(before.levels, maximums) else before.maxLevel,
-            )
+            levels != before.levels -> {
+                val held = if (before.isSettled(now)) calculate(before.levels, maximums) else before.maxLevel
+                before.copy(
+                    levels = levels,
+                    changedAt = now,
+                    maxLevel = if (levels.areComplete()) minOf(held, calculate(levels, maximums)) else held,
+                )
+            }
             before.isSettled(now) -> before.copy(changedAt = null, maxLevel = calculate(levels, maximums))
             else -> before
         }
         known = next
         return next.maxLevel
     }
+
+    /** False while the group already has its new level and its loudest member does not, or the other way round. */
+    private fun Levels.areComplete(): Boolean = group != null && group == members.values.filterNotNull().maxOrNull()
 
     // A clock that was set back must not extend the wait.
     private fun Known.isSettled(now: Long) = changedAt == null || now - changedAt !in 0 until settleMs
@@ -85,9 +94,24 @@ class MaxLevelResolver(
         val lowest = levels.members.keys.minOfOrNull(maximums::of) ?: return maximums.default
         val group = levels.group ?: return lowest
         // With a level missing, only the lowest maximum is certain not to be too high.
-        val room = levels.members.minOf { (pid, level) -> maximums.of(pid) - (level ?: return lowest) }
-        return (group + room).coerceIn(0, MAX_LEVEL)
+        return levels.members.minOf { (pid, level) -> groupMaximum(group, level ?: return lowest, maximums.of(pid)) }
     }
+
+    /**
+     * The highest group level at which a member that is at [level] now gets no higher than [maximum].
+     * HEOS rounds to the nearest whole level, so the exact value has to stay below [maximum] + 0.5;
+     * both sides are doubled to calculate with whole numbers.
+     */
+    private fun groupMaximum(group: Int, level: Int, maximum: Int): Int {
+        if (level > maximum) return highestBelow((2 * maximum + 1) * group, 2 * level).coerceAtLeast(0)
+        if (level == MAX_LEVEL) return MAX_LEVEL
+        val room = maximum - level
+        val rise = highestBelow((2 * room + 1) * (MAX_LEVEL - group), 2 * (MAX_LEVEL - level))
+        return group + rise.coerceIn(0, room)
+    }
+
+    /** The highest n for which n * [factor] is less than [bound]. */
+    private fun highestBelow(bound: Int, factor: Int): Int = Math.floorDiv(bound - 1, factor)
 
     companion object {
         /** All levels of a volume change arrive well within this time. */
