@@ -211,6 +211,7 @@ with Android 17. Scenarios are those of the [device test protocol](device-test-p
 | 13 | Unsigned APK; the build needs `ANDROID_HOME` or `local.properties` | pass |
 | 14–17 | As expected | pass |
 | 18–21 | As expected (run on 2026-12-20) | pass |
+| 22 | As expected (run on 2026-12-26) | pass |
 
 ## Open questions
 
