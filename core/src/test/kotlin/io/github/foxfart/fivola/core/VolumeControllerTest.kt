@@ -23,7 +23,7 @@ class VolumeControllerTest {
     fun singlePressSetsAbsoluteLevel() = runTest {
         val sent = mutableListOf<Pair<VolumeTarget, Int>>()
         val c = VolumeController(this, { t, l -> sent += t to l })
-        assertEquals(13, c.press(VolumeDirection.UP, livingRoom, knownLevel = 12, settings = fine))
+        assertEquals(13, c.press(VolumeDirection.UP, livingRoom, knownLevel = 12, settings = fine).level)
         advanceUntilIdle()
         assertEquals(listOf(livingRoom to 13), sent)
     }
@@ -49,10 +49,10 @@ class VolumeControllerTest {
         c.press(VolumeDirection.UP, livingRoom, 12, fine)
         advanceTimeBy(500)
         // Within the burst, a stale known level is ignored.
-        assertEquals(14, c.press(VolumeDirection.UP, livingRoom, 12, fine))
+        assertEquals(14, c.press(VolumeDirection.UP, livingRoom, 12, fine).level)
         advanceTimeBy(2_000)
         // Someone turned the knob on the speaker meanwhile: 30 is the new base.
-        assertEquals(29, c.press(VolumeDirection.DOWN, livingRoom, 30, fine))
+        assertEquals(29, c.press(VolumeDirection.DOWN, livingRoom, 30, fine).level)
         advanceUntilIdle()
         assertEquals(listOf(13, 14, 29), sent)
     }
@@ -61,16 +61,16 @@ class VolumeControllerTest {
     fun respectsMaximumAndZero() = runTest {
         val c = VolumeController(this, { _, _ -> })
         val capped = VolumeSettings(step = 5, maxLevel = 40)
-        assertEquals(40, c.press(VolumeDirection.UP, livingRoom, 38, capped))
-        assertEquals(40, c.press(VolumeDirection.UP, livingRoom, 38, capped))
+        assertEquals(40, c.press(VolumeDirection.UP, livingRoom, 38, capped).level)
+        assertEquals(40, c.press(VolumeDirection.UP, livingRoom, 38, capped).level)
         c.reset()
         // Already above the maximum (set in the HEOS app): up keeps it, down goes to the maximum.
-        assertEquals(55, c.press(VolumeDirection.UP, livingRoom, 55, capped))
-        assertEquals(40, c.press(VolumeDirection.DOWN, livingRoom, 55, capped))
-        assertEquals(35, c.press(VolumeDirection.DOWN, livingRoom, 55, capped))
+        assertEquals(55, c.press(VolumeDirection.UP, livingRoom, 55, capped).level)
+        assertEquals(40, c.press(VolumeDirection.DOWN, livingRoom, 55, capped).level)
+        assertEquals(35, c.press(VolumeDirection.DOWN, livingRoom, 55, capped).level)
         c.reset()
-        assertEquals(0, c.press(VolumeDirection.DOWN, livingRoom, 3, capped))
-        assertEquals(0, c.press(VolumeDirection.DOWN, livingRoom, 3, capped))
+        assertEquals(0, c.press(VolumeDirection.DOWN, livingRoom, 3, capped).level)
+        assertEquals(0, c.press(VolumeDirection.DOWN, livingRoom, 3, capped).level)
     }
 
     @Test
@@ -94,7 +94,7 @@ class VolumeControllerTest {
         advanceUntilIdle()
         assertTrue(feedback.any { it is VolumeFeedback.Failed })
         fail = false
-        assertEquals(13, c.press(VolumeDirection.UP, livingRoom, 12, fine))
+        assertEquals(13, c.press(VolumeDirection.UP, livingRoom, 12, fine).level)
         advanceUntilIdle()
         assertEquals(listOf(13), sent)
         collector.cancel()

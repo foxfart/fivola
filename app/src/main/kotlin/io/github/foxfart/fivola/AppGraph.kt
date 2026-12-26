@@ -15,8 +15,9 @@ import io.github.foxfart.fivola.service.settings.FivolaSettings
 import io.github.foxfart.fivola.service.settings.SettingsRepository
 import io.github.foxfart.fivola.service.system.LogcatDebugLog
 import io.github.foxfart.fivola.service.system.NetworkMonitor
+import io.github.foxfart.fivola.service.system.isScreenOn
 import io.github.foxfart.fivola.service.system.readSystemPermissions
-import io.github.foxfart.fivola.service.system.registerScreenOnListener
+import io.github.foxfart.fivola.service.system.registerScreenListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -65,6 +66,7 @@ class AppGraph(private val appContext: Context) {
         notificationAccess = spotifySessionMonitor.hasNotificationAccess,
         localNetwork = networkMonitor.localNetwork,
         initialPermissions = readSystemPermissions(appContext),
+        screenOn = { isScreenOn(appContext) },
         log = debugLog,
     )
 
@@ -108,7 +110,7 @@ class AppGraph(private val appContext: Context) {
         engine.start()
         networkMonitor.start()
         screenOffCoordinator.launch()
-        registerScreenOnListener(appContext, engine::onScreenOn)
+        registerScreenListener(appContext, engine::onScreenOn, engine::onScreenOff)
         watchForProblems()
     }
 

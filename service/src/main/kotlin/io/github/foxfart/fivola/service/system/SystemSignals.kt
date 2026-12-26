@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.PowerManager
 import android.view.accessibility.AccessibilityManager
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.core.app.NotificationManagerCompat
@@ -47,14 +48,26 @@ fun readSystemPermissions(context: Context) = SystemPermissions(
     postNotifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
 )
 
-/** Calls [onScreenOn] every time the screen turns on, for as long as the process lives. */
-fun registerScreenOnListener(context: Context, onScreenOn: () -> Unit) {
+/** Whether the screen is on. Only then do volume keys reach the accessibility service. */
+fun isScreenOn(context: Context): Boolean =
+    context.getSystemService(PowerManager::class.java)?.isInteractive != false
+
+/**
+ * Calls [onScreenOn] and [onScreenOff] on the main thread every time the screen turns on or off,
+ * for as long as the process lives.
+ */
+fun registerScreenListener(context: Context, onScreenOn: () -> Unit, onScreenOff: () -> Unit) {
     ContextCompat.registerReceiver(
         context,
         object : BroadcastReceiver() {
-            override fun onReceive(context: Context, intent: Intent) = onScreenOn()
+            override fun onReceive(context: Context, intent: Intent) {
+                when (intent.action) {
+                    Intent.ACTION_SCREEN_ON -> onScreenOn()
+                    Intent.ACTION_SCREEN_OFF -> onScreenOff()
+                }
+            }
         },
-        IntentFilter(Intent.ACTION_SCREEN_ON),
+        IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) },
         ContextCompat.RECEIVER_NOT_EXPORTED,
     )
 }

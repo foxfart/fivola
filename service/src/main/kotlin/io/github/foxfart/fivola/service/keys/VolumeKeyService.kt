@@ -3,7 +3,6 @@ package io.github.foxfart.fivola.service.keys
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
-import android.os.PowerManager
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import io.github.foxfart.fivola.core.VolumeDirection
@@ -11,6 +10,7 @@ import io.github.foxfart.fivola.core.VolumeFeedback
 import io.github.foxfart.fivola.service.EngineProvider
 import io.github.foxfart.fivola.service.feedback.StepVibrator
 import io.github.foxfart.fivola.service.feedback.VolumeHintOverlay
+import io.github.foxfart.fivola.service.system.isScreenOn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
@@ -35,7 +35,6 @@ class VolumeKeyService : AccessibilityService() {
         provider.refreshPermissions()
 
         val hint = VolumeHintOverlay(this).also { overlay = it }
-        val power = getSystemService(PowerManager::class.java)
         val vibrator = StepVibrator(this)
         scope?.cancel()
         scope = MainScope().also { s ->
@@ -43,7 +42,7 @@ class VolumeKeyService : AccessibilityService() {
                 engine.feedback.collect { f ->
                     val settings = engine.settings.value
                     // With the screen off there is nobody to see the hint.
-                    val screenOn = power?.isInteractive != false
+                    val screenOn = isScreenOn(this@VolumeKeyService)
                     when (f) {
                         is VolumeFeedback.Changed -> {
                             if (screenOn && settings.onScreenHint) {
@@ -55,7 +54,7 @@ class VolumeKeyService : AccessibilityService() {
                                     colors = settings.hintColors,
                                 )
                             }
-                            val blocked = f.atLimit && f.level == f.previousLevel && f.level > 0
+                            val blocked = f.atLimit && !f.moved && f.level > 0
                             when {
                                 blocked -> vibrator.limit()
                                 settings.vibration -> vibrator.tick()

@@ -2,7 +2,9 @@
 package io.github.foxfart.fivola.core
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
@@ -19,13 +21,22 @@ class VolumeKeyHandlerTest {
     private val intercept = Decision.Intercept(livingRoom, 12)
     private val pass = Decision.PassThrough(Decision.Reason.SPOTIFY_NOT_REMOTE)
 
-    private class Setup(scope: TestScope, var decision: Decision) {
+    private class Setup(scope: TestScope, var decision: Decision, maxLevel: Int = 100) {
+        var screenOn = true
         val sent = mutableListOf<Int>()
         val controller = VolumeController(scope, { _, l -> sent += l }, quietPeriodMs = 10_000)
         val handler = VolumeKeyHandler(
-            scope, controller, { decision }, { VolumeSettings(step = 1) },
-            { RepeatSettings(initialDelayMs = 400, intervalMs = 100) }, { 0L },
+            scope, controller, { decision }, { VolumeSettings(step = 1, maxLevel = maxLevel) },
+            { RepeatSettings(initialDelayMs = 400, intervalMs = 100) }, { screenOn }, { 0L },
         )
+    }
+
+    private fun TestScope.collectFeedback(s: Setup): List<VolumeFeedback> {
+        val feedback = mutableListOf<VolumeFeedback>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            s.controller.feedback.collect { feedback += it }
+        }
+        return feedback
     }
 
     @Test
@@ -82,5 +93,78 @@ class VolumeKeyHandlerTest {
     fun keyUpWithoutKnownDownIsPassedThrough() = runTest {
         val s = Setup(this, intercept)
         assertFalse(s.handler.onKeyUp(VolumeDirection.DOWN))
+    }
+
+    @Test
+    fun repeatStopsWhenTheScreenIsOffAndTheKeyUpGetsLost() = runTest {
+        val s = Setup(this, intercept)
+        s.handler.onKeyDown(VolumeDirection.UP, 0)
+        advanceTimeBy(401) // the press and one repeat
+        s.screenOn = false
+        advanceTimeBy(60_000)
+        assertEquals(14, s.sent.last())
+    }
+
+    @Test
+    fun stopRepeatingKeepsConsumingTheHeldKey() = runTest {
+        val s = Setup(this, intercept)
+        s.handler.onKeyDown(VolumeDirection.UP, 0)
+        s.handler.stopRepeating()
+        advanceTimeBy(60_000)
+        assertEquals(listOf(13), s.sent)
+        assertTrue(s.handler.onKeyDown(VolumeDirection.UP, 1))
+        assertTrue(s.handler.onKeyUp(VolumeDirection.UP))
+        assertFalse(s.handler.onKeyUp(VolumeDirection.UP))
+    }
+
+    @Test
+    fun newKeyDownReplacesAPressThatWasNeverReleased() = runTest {
+        val s = Setup(this, intercept)
+        s.handler.onKeyDown(VolumeDirection.UP, 0)
+        s.handler.stopRepeating()
+        advanceTimeBy(1_000)
+        assertTrue(s.handler.onKeyDown(VolumeDirection.UP, 0))
+        assertTrue(s.handler.onKeyUp(VolumeDirection.UP))
+        advanceTimeBy(60_000)
+        assertEquals(listOf(13, 14), s.sent)
+    }
+
+    @Test
+    fun newKeyDownIsPassedThroughAfterALostKeyUpWhenNothingIsIntercepted() = runTest {
+        val s = Setup(this, intercept)
+        s.handler.onKeyDown(VolumeDirection.UP, 0)
+        s.decision = pass
+        assertFalse(s.handler.onKeyDown(VolumeDirection.UP, 0))
+        assertFalse(s.handler.onKeyUp(VolumeDirection.UP))
+        advanceTimeBy(60_000)
+        assertEquals(listOf(13), s.sent)
+    }
+
+    @Test
+    fun holdingReportsTheMaximumOnceAndStops() = runTest {
+        val s = Setup(this, intercept, maxLevel = 14)
+        val feedback = collectFeedback(s)
+        s.handler.onKeyDown(VolumeDirection.UP, 0)
+        advanceTimeBy(60_000)
+        assertEquals(
+            listOf(
+                VolumeFeedback.Changed(livingRoom, 13, atLimit = false, previousLevel = 12),
+                VolumeFeedback.Changed(livingRoom, 14, atLimit = true, previousLevel = 13),
+                VolumeFeedback.Changed(livingRoom, 14, atLimit = true, previousLevel = 14),
+            ),
+            feedback,
+        )
+        assertTrue(s.handler.onKeyUp(VolumeDirection.UP))
+    }
+
+    @Test
+    fun holdingAtZeroDoesNotRepeat() = runTest {
+        val s = Setup(this, Decision.Intercept(livingRoom, 0))
+        val feedback = collectFeedback(s)
+        assertTrue(s.handler.onKeyDown(VolumeDirection.DOWN, 0))
+        advanceTimeBy(60_000)
+        assertEquals(1, feedback.size)
+        assertTrue(s.handler.onKeyDown(VolumeDirection.DOWN, 1))
+        assertTrue(s.handler.onKeyUp(VolumeDirection.DOWN))
     }
 }

@@ -96,3 +96,6 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
   full text of every license; the README explains the terms for modified versions and contributions
 - A reconnect that is asked for right when the HEOS connection drops, e.g. because the screen turns on,
   is no longer lost; before, FIVOLA could wait for the regular retry instead
+- The volume no longer keeps rising or falling by itself when the screen turns off while a volume key is
+  held: Android does not report the release then, so FIVOLA went on up to the maximum volume and kept
+  vibrating. Holding a key also ends at the maximum and at 0, with a single vibration at the maximum
