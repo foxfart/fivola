@@ -3,6 +3,7 @@ package io.github.foxfart.fivola.feature.settings
 
 import io.github.foxfart.fivola.core.Decision
 import io.github.foxfart.fivola.core.KeyLogEntry
+import io.github.foxfart.fivola.core.MaxLevelResolver
 import io.github.foxfart.fivola.core.SpotifyStatus
 import io.github.foxfart.fivola.core.TrackComparison
 import io.github.foxfart.fivola.core.VolumeTarget
@@ -49,7 +50,8 @@ object Diagnostics {
             val members = g.members.joinToString { names.speaker(it.pid) }
             appendLine(
                 "  ${names.group(g.gid)} volume=${state.heos.groupVolumes[g.gid]} " +
-                    "leader=${names.speaker(g.leaderPid)} members=[$members]",
+                    "leader=${names.speaker(g.leaderPid)} members=[$members] " +
+                    "level of loudest member: ${answer(MaxLevelResolver.followsLoudestMember(g.gid, state.heos))}",
             )
         }
         appendLine("key log (${keyLog.size}), seconds before the last press")

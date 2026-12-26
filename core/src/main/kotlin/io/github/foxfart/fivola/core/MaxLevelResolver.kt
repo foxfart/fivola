@@ -12,14 +12,20 @@ data class SpeakerMaximums(val default: Int, val byPid: Map<Int, Int> = emptyMap
  * Finds the highest level that may be set on a target right now.
  *
  * For a single speaker that is its maximum. A group has one level for speakers that may have
- * different maximums and play at different levels: the level of its loudest member. The maximum of
- * a group is the highest level at which no member gets above its own maximum. How HEOS spreads a
- * new group level over the members was measured on real devices (docs/findings.md):
+ * different maximums and play at different levels. Its maximum is the highest level at which no
+ * member gets above its own maximum. The HEOS CLI specification does not say how a new group level
+ * is spread over the members. The devices measured so far (docs/findings.md) do it like this:
  *
+ * - The level of a group is the one of its loudest member.
  * - Down: every member keeps its share of the group level, so all reach 0 together.
  * - Up: every member keeps its share of the way to 100, so quieter members rise a little more than
  *   the group. Turning a group down and up again therefore brings its members closer together, and
  *   its maximum can become lower.
+ *
+ * Other models or firmware may behave differently or not report the new levels of the members. So
+ * the calculation counts only while the first rule holds for the reported levels. If it does not,
+ * the lowest maximum of all members applies to the group. Either way, a group never gets a maximum
+ * above the highest one of its members.
  *
  * While a group's volume changes, the new levels of the group and its members arrive one by one,
  * some of them twice. A mix of old and new levels could allow too much, so the maximum can only
@@ -68,7 +74,7 @@ class MaxLevelResolver(
                 before.copy(
                     levels = levels,
                     changedAt = now,
-                    maxLevel = if (levels.areComplete()) minOf(held, calculate(levels, maximums)) else held,
+                    maxLevel = if (levels.followLoudest()) minOf(held, calculate(levels, maximums)) else held,
                 )
             }
             before.isSettled(now) -> before.copy(changedAt = null, maxLevel = calculate(levels, maximums))
@@ -78,22 +84,14 @@ class MaxLevelResolver(
         return next.maxLevel
     }
 
-    /** False while the group already has its new level and its loudest member does not, or the other way round. */
-    private fun Levels.areComplete(): Boolean = group != null && group == members.values.filterNotNull().maxOrNull()
-
     // A clock that was set back must not extend the wait.
     private fun Known.isSettled(now: Long) = changedAt == null || now - changedAt !in 0 until settleMs
-
-    /** Members that HEOS does not list as players, such as the hidden half of a stereo pair, are left out. */
-    private fun levelsOf(gid: Int, heos: HeosSystemState): Levels {
-        val members = heos.groups[gid]?.members.orEmpty().mapNotNull { heos.players[it.pid] }
-        return Levels(heos.groupVolumes[gid], members.associate { it.player.pid to it.volume })
-    }
 
     private fun calculate(levels: Levels, maximums: SpeakerMaximums): Int {
         val lowest = levels.members.keys.minOfOrNull(maximums::of) ?: return maximums.default
         val group = levels.group ?: return lowest
-        // With a level missing, only the lowest maximum is certain not to be too high.
+        // The devices behave differently from the known ones, or a level is missing or outdated.
+        if (!levels.followLoudest()) return lowest
         return levels.members.minOf { (pid, level) -> groupMaximum(group, level ?: return lowest, maximums.of(pid)) }
     }
 
@@ -118,5 +116,20 @@ class MaxLevelResolver(
         const val DEFAULT_SETTLE_MS = 1_000L
 
         private const val MAX_LEVEL = 100
+
+        /**
+         * Whether the group [gid] has the level of its loudest member, as the calculation of its
+         * maximum expects. For a moment this is also false while the volume changes.
+         */
+        fun followsLoudestMember(gid: Int, heos: HeosSystemState): Boolean = levelsOf(gid, heos).followLoudest()
+
+        private fun Levels.followLoudest(): Boolean =
+            group != null && group == members.values.filterNotNull().maxOrNull()
+
+        /** Members that HEOS does not list as players, such as the hidden half of a stereo pair, are left out. */
+        private fun levelsOf(gid: Int, heos: HeosSystemState): Levels {
+            val members = heos.groups[gid]?.members.orEmpty().mapNotNull { heos.players[it.pid] }
+            return Levels(heos.groupVolumes[gid], members.associate { it.player.pid to it.volume })
+        }
     }
 }

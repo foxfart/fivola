@@ -85,7 +85,7 @@ class DiagnosticsTest {
         assertLine("own max: Speaker 3 40")
         assertLine("heos connection: connected to Speaker 2 (192.168.x.x)")
         assertLine("heos device: using a device that is not a listed speaker (192.168.x.x), entered by hand")
-        assertLine("Group 1 volume=20 leader=Speaker 1 members=[Speaker 1, Speaker 2]")
+        assertLine("Group 1 volume=20 leader=Speaker 1 members=[Speaker 1, Speaker 2] level of loudest member: yes")
         assertLine("-2.5 UP intercept Speaker 3 at 11, max 40 -> 12")
         assertLine("-0.0 DOWN intercept Group 1 at 20, max 25 -> 19")
     }

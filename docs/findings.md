@@ -98,10 +98,14 @@ testing are left out on purpose; values in examples are invented.
 - **Volume commands are confirmed by an event.** With change events registered, `player/set_volume`
   is answered with `success` and, within the same millisecond, `event/player_volume_changed` for
   that pid, sent to the connection that issued the command as well; also when the level did not change.
-- **The volume of a group is the level of its loudest member.** The spec only gives the range 0–100.
-  Setting one member's volume changes the group level only if the loudest level changes.
-- **`group/set_volume` keeps proportions, not differences**, and rounds to whole levels. Measured with an
-  AVR and a Denon Home speaker, playback stopped:
+- **Group volume, measured on one group only:** an AVR-S970H and a Denon Home 250 as the leader, firmware
+  as above, playback stopped. The spec gives nothing but the range 0–100, so other models, firmware
+  versions, larger groups or an AVR as the leader may differ. FIVOLA therefore uses these rules only while
+  the group has the level of its loudest member; otherwise the lowest maximum of all members applies.
+  "Copy diagnostics" says for each group whether that is the case. The next points are from this group.
+- **The volume of a group is the level of its loudest member.** Setting one member's volume changes the
+  group level only if the loudest level changes.
+- **`group/set_volume` keeps proportions, not differences**, and rounds to whole levels:
   - Down: each member keeps its share of the group level. 20/15 set to 19, 16 and 10 gives 19/14, 16/12
     and 10/8. At 0 all members are at 0 and rise together from there.
   - Up: each member keeps its share of the way to 100, so quieter members rise a little more. 8/1 set to
@@ -228,4 +232,6 @@ with Android 17. Scenarios are those of the [device test protocol](device-test-p
 
 ## Open questions
 
+- Do other models, firmware versions, larger groups and an AVR as the group leader spread a group volume
+  in the same way?
 - Is a speaker that HEOS powers on via a smart plug announced with `players_changed`?

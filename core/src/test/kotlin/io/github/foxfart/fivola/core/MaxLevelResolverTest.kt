@@ -7,6 +7,7 @@ import io.github.foxfart.fivola.core.Scenarios.OFFICE
 import io.github.foxfart.fivola.core.Scenarios.system
 import io.github.foxfart.fivola.heos.HeosSystemState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.roundToInt
@@ -122,6 +123,54 @@ class MaxLevelResolverTest {
         to < from -> (level.toDouble() * to / from).roundToInt()
         to > from -> (level + (100.0 - level) * (to - from) / (100 - from)).roundToInt()
         else -> level
+    }
+
+    @Test
+    fun `the lowest maximum applies while the group does not have the level of its loudest speaker`() {
+        assertEquals(25, resolve(grouped(group = 25, livingRoom = 30, kitchen = 20)))
+        assertEquals(25, resolve(grouped(group = 34, livingRoom = 30, kitchen = 20)))
+        assertFalse(MaxLevelResolver.followsLoudestMember(LIVING_ROOM, grouped(25, livingRoom = 30, kitchen = 20)))
+        assertTrue(MaxLevelResolver.followsLoudestMember(LIVING_ROOM, grouped(30, livingRoom = 30, kitchen = 20)))
+    }
+
+    @Test
+    fun `a group whose speakers do not report new levels cannot creep up`() {
+        var group = 30
+        repeat(20) {
+            val maxLevel = resolve(grouped(group, livingRoom = 30, kitchen = 20))
+            group = maxOf(group, maxLevel) // "up" as far as it goes; nothing happens above the maximum
+            now += 5_000
+        }
+        assertEquals(34, group)
+        assertEquals(25, resolve(grouped(group, livingRoom = 30, kitchen = 20)))
+    }
+
+    @Test
+    fun `a group that reports the average of its speakers stays below the lowest maximum`() {
+        val random = Random(2)
+        repeat(500) {
+            val maximums = SpeakerMaximums(random.nextInt(5, 60), mapOf(LIVING_ROOM to random.nextInt(60, 101)))
+            var livingRoom = random.nextInt(0, maximums.default)
+            var kitchen = random.nextInt(0, maximums.default)
+            repeat(30) {
+                val group = (livingRoom + kitchen) / 2
+                val wanted = random.nextInt(0, 101).coerceAtMost(resolve(grouped(group, livingRoom, kitchen), maximums))
+                assertTrue("$wanted, $maximums", wanted <= maximums.default)
+                livingRoom = (livingRoom + wanted - group).coerceIn(0, 100)
+                kitchen = (kitchen + wanted - group).coerceIn(0, 100)
+                now += if (random.nextBoolean()) 100 else 5_000
+            }
+        }
+    }
+
+    @Test
+    fun `a group never gets a maximum above the highest one of its speakers, whatever is reported`() {
+        val random = Random(3)
+        repeat(50_000) {
+            val levels = grouped(random.nextInt(0, 101), random.nextInt(0, 101), random.nextInt(0, 101))
+            assertTrue(resolve(levels) in 0..40)
+            now += random.nextLong(0, 2_000)
+        }
     }
 
     @Test
