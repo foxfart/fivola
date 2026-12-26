@@ -2,13 +2,19 @@
 package io.github.foxfart.fivola.service.engine
 
 import io.github.foxfart.fivola.core.Decision
+import io.github.foxfart.fivola.core.MaxLevelResolver
 import io.github.foxfart.fivola.core.SpotifyStatus
 import io.github.foxfart.fivola.core.TargetResolver
 import io.github.foxfart.fivola.core.TrackMetadata
 import io.github.foxfart.fivola.core.VolumeDirection
 import io.github.foxfart.fivola.core.VolumeSettings
 import io.github.foxfart.fivola.core.VolumeTarget
+import io.github.foxfart.fivola.heos.HeosGroup
+import io.github.foxfart.fivola.heos.HeosGroupMember
+import io.github.foxfart.fivola.heos.HeosGroupRole
+import io.github.foxfart.fivola.heos.HeosSystemState
 import io.github.foxfart.fivola.service.settings.FivolaSettings
+import io.github.foxfart.fivola.service.settings.SpeakerLimit
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -150,9 +156,9 @@ class InterceptionEngineTest {
         heos.connected(heosSystem(LIVING_ROOM, volume = 33))
         runCurrent()
 
-        assertEquals(Decision.Intercept(livingRoom, 33), engine.decision.value)
+        assertEquals(Decision.Intercept(livingRoom, 33, maxLevel = 100), engine.decision.value)
         val state = engine.state.value
-        assertEquals(Decision.Intercept(livingRoom, 33), state.decision)
+        assertEquals(Decision.Intercept(livingRoom, 33, maxLevel = 100), state.decision)
         assertTrue(state.heosSynced)
         assertEquals(2, state.heosPlayerCount)
         assertTrue(state.permissions.complete)
@@ -310,6 +316,65 @@ class InterceptionEngineTest {
     }
 
     @Test
+    fun `a speaker with its own maximum uses it for keys, slider and remote volume`() = runTest {
+        val engine = engine()
+        settings.value = FivolaSettings(
+            volume = VolumeSettings(maxLevel = 25),
+            speakerLimits = mapOf(LIVING_ROOM to SpeakerLimit("Living room", 40)),
+        )
+        spotify.value = spotifyRemote()
+        heos.connected(heosSystem(LIVING_ROOM, volume = 39))
+
+        engine.onVolumeKeyDown(VolumeDirection.UP, 0)
+        engine.onVolumeKeyUp(VolumeDirection.UP)
+        engine.onRemoteAdjust(VolumeDirection.UP)
+        runCurrent()
+        engine.setVolume(90)
+        runCurrent()
+        engine.onRemoteSetLevel(90)
+        runCurrent()
+        assertEquals(List(3) { livingRoom to 40 }, heos.volumeCommands)
+
+        // Every other speaker keeps the common maximum.
+        heos.connected(heosSystem(KITCHEN, volume = 20))
+        spotify.value = spotifyRemote()
+        advanceTimeBy(TargetResolver.DEFAULT_GRACE_MS + 1)
+        engine.setVolume(90)
+        runCurrent()
+        assertEquals(VolumeTarget.Player(KITCHEN, "Kitchen") to 25, heos.volumeCommands.last())
+    }
+
+    @Test
+    fun `a group rises only until its first speaker reaches its maximum`() = runTest {
+        val engine = engine()
+        settings.value = FivolaSettings(
+            volume = VolumeSettings(maxLevel = 25),
+            speakerLimits = mapOf(LIVING_ROOM to SpeakerLimit("Living room", 40)),
+        )
+        spotify.value = spotifyRemote()
+        fun system(livingRoom: Int, kitchen: Int): HeosSystemState {
+            val single = heosSystem(LIVING_ROOM, KITCHEN)
+            val volumes = mapOf(LIVING_ROOM to livingRoom, KITCHEN to kitchen)
+            val members = single.players.values.map { HeosGroupMember(it.player.pid, it.player.name, HeosGroupRole.UNKNOWN) }
+            return single.copy(
+                players = single.players.mapValues { (pid, p) -> p.copy(volume = volumes.getValue(pid)) },
+                groups = mapOf(LIVING_ROOM to HeosGroup(LIVING_ROOM, "Living room + Kitchen", members)),
+                groupVolumes = mapOf(LIVING_ROOM to maxOf(livingRoom, kitchen)),
+            )
+        }
+        val group = VolumeTarget.Group(LIVING_ROOM, "Living room + Kitchen")
+        heos.connected(system(livingRoom = 30, kitchen = 20))
+        engine.setVolume(90)
+        runCurrent()
+        assertEquals(group to 35, heos.volumeCommands.last())
+
+        // Turned down elsewhere: the state shows the new maximum without a key press.
+        heos.system.value = system(livingRoom = 30, kitchen = 10)
+        advanceTimeBy(MaxLevelResolver.DEFAULT_SETTLE_MS + 1)
+        assertEquals(Decision.Intercept(group, 30, maxLevel = 40), engine.decision.value)
+    }
+
+    @Test
     fun `volume slider merges fast changes into the latest level`() = runTest {
         val engine = engine()
         spotify.value = spotifyRemote()
@@ -363,7 +428,7 @@ class InterceptionEngineTest {
 
         spotify.value = spotifyRemote(TrackMetadata("Another song", "Someone", null))
         runCurrent()
-        assertEquals(Decision.Intercept(livingRoom, 20), engine.decision.value)
+        assertEquals(Decision.Intercept(livingRoom, 20, maxLevel = 100), engine.decision.value)
 
         advanceTimeBy(TargetResolver.DEFAULT_GRACE_MS)
         runCurrent()

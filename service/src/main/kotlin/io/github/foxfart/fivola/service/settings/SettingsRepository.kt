@@ -13,6 +13,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -25,6 +26,12 @@ interface SettingsStore {
     suspend fun setEnabled(enabled: Boolean)
     suspend fun setStep(step: Int)
     suspend fun setMaxLevel(level: Int)
+
+    /** Gives the speaker with the player id [pid] its own maximum volume. */
+    suspend fun setSpeakerLimit(pid: Int, limit: SpeakerLimit)
+
+    /** The common maximum volume applies to this speaker again. */
+    suspend fun removeSpeakerLimit(pid: Int)
     suspend fun setRepeat(initialDelayMs: Long, intervalMs: Long)
     suspend fun setManualHost(host: String?)
     suspend fun setOnScreenHint(on: Boolean)
@@ -39,7 +46,8 @@ interface SettingsStore {
 /**
  * Persistent user settings in a Preferences DataStore. Values are checked when read (numbers are
  * also clamped when written), so the file can never produce an invalid setting. A stored HEOS
- * address that is not valid counts as not set, an unknown theme mode or hint colour as the default.
+ * address that is not valid counts as not set, an unknown theme mode or hint colour as the default,
+ * and a speaker limit that is not valid is left out.
  */
 class SettingsRepository(private val dataStore: DataStore<Preferences>) : SettingsStore {
 
@@ -53,6 +61,17 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) : Settin
     override suspend fun setStep(step: Int) = edit { it[STEP] = step.coerceIn(FivolaSettings.STEP_RANGE) }
 
     override suspend fun setMaxLevel(level: Int) = edit { it[MAX_LEVEL] = level.coerceIn(FivolaSettings.MAX_LEVEL_RANGE) }
+
+    override suspend fun setSpeakerLimit(pid: Int, limit: SpeakerLimit) = edit { prefs ->
+        val value = limit.copy(maxLevel = limit.maxLevel.coerceIn(FivolaSettings.MAX_LEVEL_RANGE))
+        val limits = SpeakerLimit.decode(prefs[SPEAKER_LIMITS].orEmpty())
+        prefs[SPEAKER_LIMITS] = SpeakerLimit.encode(limits + (pid to value))
+    }
+
+    override suspend fun removeSpeakerLimit(pid: Int) = edit { prefs ->
+        val limits = SpeakerLimit.decode(prefs[SPEAKER_LIMITS].orEmpty())
+        prefs[SPEAKER_LIMITS] = SpeakerLimit.encode(limits - pid)
+    }
 
     override suspend fun setRepeat(initialDelayMs: Long, intervalMs: Long) = edit {
         it[REPEAT_DELAY] = initialDelayMs.coerceIn(FivolaSettings.REPEAT_DELAY_RANGE_MS)
@@ -90,6 +109,7 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) : Settin
                 step = (this[STEP] ?: defaults.volume.step).coerceIn(FivolaSettings.STEP_RANGE),
                 maxLevel = (this[MAX_LEVEL] ?: defaults.volume.maxLevel).coerceIn(FivolaSettings.MAX_LEVEL_RANGE),
             ),
+            speakerLimits = SpeakerLimit.decode(this[SPEAKER_LIMITS].orEmpty()),
             repeat = defaults.repeat.copy(
                 initialDelayMs = (this[REPEAT_DELAY] ?: defaults.repeat.initialDelayMs)
                     .coerceIn(FivolaSettings.REPEAT_DELAY_RANGE_MS),
@@ -121,6 +141,7 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) : Settin
         private val ENABLED = booleanPreferencesKey("enabled")
         private val STEP = intPreferencesKey("step")
         private val MAX_LEVEL = intPreferencesKey("max_level")
+        private val SPEAKER_LIMITS = stringSetPreferencesKey("speaker_limits")
         private val REPEAT_DELAY = longPreferencesKey("repeat_delay_ms")
         private val REPEAT_INTERVAL = longPreferencesKey("repeat_interval_ms")
         private val MANUAL_HOST = stringPreferencesKey("manual_host")

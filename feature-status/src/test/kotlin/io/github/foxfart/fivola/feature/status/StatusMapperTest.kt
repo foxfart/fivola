@@ -61,7 +61,7 @@ class StatusMapperTest {
 
     @Test
     fun `active on a single speaker`() {
-        val card = card(state(Decision.Intercept(livingRoom, 23), spotify = remote)) as StatusCard.Active
+        val card = card(state(Decision.Intercept(livingRoom, 23, maxLevel = 100), spotify = remote)) as StatusCard.Active
         assertEquals("Living room", card.targetName)
         assertNull(card.groupSize)
         assertEquals(23, card.volume)
@@ -79,16 +79,19 @@ class StatusMapperTest {
         )
         val heos = HeosSystemState(connected = true, synced = true, groups = mapOf(7 to group))
         val card = card(
-            state(Decision.Intercept(VolumeTarget.Group(7, "Living room + Kitchen"), 30), spotify = remote, heos = heos),
+            state(Decision.Intercept(VolumeTarget.Group(7, "Living room + Kitchen"), 30, maxLevel = 100), spotify = remote, heos = heos),
         ) as StatusCard.Active
         assertEquals(2, card.groupSize)
     }
 
     @Test
-    fun `volume is shown out of the maximum volume from the settings`() {
+    fun `volume is shown out of the maximum volume of the target`() {
         val settings = FivolaSettings(volume = VolumeSettings(maxLevel = 30))
-        assertEquals(30, (card(state(Decision.Intercept(livingRoom, 10), settings, remote)) as StatusCard.Active).maxVolume)
-        assertEquals(30, (card(state(Decision.Intercept(livingRoom, 55), settings, remote)) as StatusCard.Active).maxVolume)
+        fun maxVolume(volume: Int, maxLevel: Int) =
+            (card(state(Decision.Intercept(livingRoom, volume, maxLevel), settings, remote)) as StatusCard.Active).maxVolume
+        assertEquals(30, maxVolume(volume = 10, maxLevel = 30))
+        assertEquals(30, maxVolume(volume = 55, maxLevel = 30))
+        assertEquals(40, maxVolume(volume = 10, maxLevel = 40))
     }
 
     @Test

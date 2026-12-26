@@ -3,13 +3,22 @@
 <resources>
     <string name="settings_title">Einstellungen</string>
     <string name="settings_save">Speichern</string>
+    <string name="settings_done">Fertig</string>
     <string name="settings_cancel">Abbrechen</string>
 
     <string name="settings_section_volume">Lautstärke</string>
     <string name="settings_step">Schritt pro Tastendruck</string>
     <string name="settings_step_helper">1 bis 10 von 100. Spotify selbst nutzt etwa 6.</string>
     <string name="settings_max">Maximale Lautstärke</string>
-    <string name="settings_max_helper">Gehörschutz: FIVOLA stellt die Lautstärke nie höher als diesen Wert.</string>
+    <string name="settings_max_helper">Gehörschutz: FIVOLA stellt die Lautstärke nie höher als diesen Wert, außer bei Lautsprechern mit eigenem Maximum.</string>
+    <string name="settings_speaker_max">Maximum pro Lautsprecher</string>
+    <string name="settings_speaker_max_none">Gleiches Maximum für alle Lautsprecher</string>
+    <string name="settings_speaker_max_entry">%1$s: %2$d</string>
+    <string name="settings_speaker_max_text">Für Lautsprecher, die einen höheren oder niedrigeren Wert brauchen, zum Beispiel einen AV-Receiver. In einer Gruppe steigt die Lautstärke nur, bis der erste Lautsprecher sein Maximum erreicht.</string>
+    <string name="settings_speaker_max_no_speakers">Noch keine Lautsprecher gefunden. Sie erscheinen hier, sobald FIVOLA mit HEOS verbunden ist.</string>
+    <string name="settings_speaker_max_own">Eigenes Maximum: %1$d</string>
+    <string name="settings_speaker_max_common">Wie alle Lautsprecher: %1$d</string>
+    <string name="settings_speaker_max_slider">Maximale Lautstärke von %1$s</string>
 
     <string name="settings_section_feedback">Rückmeldung</string>
     <string name="settings_hint">Lautsprecher und Lautstärke anzeigen</string>

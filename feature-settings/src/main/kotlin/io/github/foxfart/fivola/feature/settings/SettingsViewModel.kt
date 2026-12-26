@@ -10,6 +10,7 @@ import io.github.foxfart.fivola.service.engine.EngineState
 import io.github.foxfart.fivola.service.settings.HintColors
 import io.github.foxfart.fivola.service.settings.ManualHost
 import io.github.foxfart.fivola.service.settings.SettingsStore
+import io.github.foxfart.fivola.service.settings.SpeakerLimit
 import io.github.foxfart.fivola.service.settings.ThemeMode
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -30,9 +31,14 @@ sealed interface HeosConnectionInfo {
     data class NotConnected(val manualHost: String?) : HeosConnectionInfo
 }
 
+/** A speaker and its own maximum volume, or null if the common one applies. */
+data class SpeakerMaximum(val pid: Int, val name: String, val maxLevel: Int?)
+
 data class SettingsUiState(
     val step: Int,
     val maxLevel: Int,
+    /** All speakers HEOS reports, and those that have their own maximum but are not there right now. */
+    val speakers: List<SpeakerMaximum>,
     val onScreenHint: Boolean,
     val hintColors: HintColors,
     val vibration: Boolean,
@@ -63,6 +69,15 @@ class SettingsViewModel(
     fun onStepChanged(step: Int) = launch { settings.setStep(step) }
 
     fun onMaxLevelChanged(level: Int) = launch { settings.setMaxLevel(level) }
+
+    /** Gives [speaker] its own maximum, or the common one again if [level] is null. */
+    fun onSpeakerMaximumChanged(speaker: SpeakerMaximum, level: Int?) = launch {
+        if (level == null) {
+            settings.removeSpeakerLimit(speaker.pid)
+        } else {
+            settings.setSpeakerLimit(speaker.pid, SpeakerLimit(speaker.name, level))
+        }
+    }
 
     fun onOnScreenHintChanged(on: Boolean) = launch { settings.setOnScreenHint(on) }
 
@@ -97,6 +112,7 @@ class SettingsViewModel(
             return SettingsUiState(
                 step = s.volume.step,
                 maxLevel = s.volume.maxLevel,
+                speakers = speakers(state),
                 onScreenHint = s.onScreenHint,
                 hintColors = s.hintColors,
                 vibration = s.vibration,
@@ -113,6 +129,15 @@ class SettingsViewModel(
                 developerMode = s.developerMode,
                 versionName = versionName,
             )
+        }
+
+        private fun speakers(state: EngineState): List<SpeakerMaximum> {
+            val limits = state.settings.speakerLimits
+            val present = state.heos.players
+                .map { (pid, p) -> SpeakerMaximum(pid, p.player.name.trim(), limits[pid]?.maxLevel) }
+            val absent = limits.filterKeys { it !in state.heos.players }
+                .map { (pid, limit) -> SpeakerMaximum(pid, limit.name, limit.maxLevel) }
+            return (present + absent).sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER, SpeakerMaximum::name))
         }
 
         private fun heosInfo(state: EngineState): HeosConnectionInfo {

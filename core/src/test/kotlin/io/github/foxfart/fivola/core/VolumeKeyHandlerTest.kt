@@ -18,15 +18,15 @@ import org.junit.Test
 class VolumeKeyHandlerTest {
 
     private val livingRoom = VolumeTarget.Player(Scenarios.LIVING_ROOM, "Living room")
-    private val intercept = Decision.Intercept(livingRoom, 12)
+    private val intercept = Decision.Intercept(livingRoom, 12, maxLevel = 100)
     private val pass = Decision.PassThrough(Decision.Reason.SPOTIFY_NOT_REMOTE)
 
-    private class Setup(scope: TestScope, var decision: Decision, maxLevel: Int = 100) {
+    private class Setup(scope: TestScope, var decision: Decision) {
         var screenOn = true
         val sent = mutableListOf<Int>()
         val controller = VolumeController(scope, { _, l -> sent += l }, quietPeriodMs = 10_000)
         val handler = VolumeKeyHandler(
-            scope, controller, { decision }, { VolumeSettings(step = 1, maxLevel = maxLevel) },
+            scope, controller, { decision }, { 1 },
             { RepeatSettings(initialDelayMs = 400, intervalMs = 100) }, { screenOn }, { 0L },
         )
     }
@@ -142,15 +142,15 @@ class VolumeKeyHandlerTest {
 
     @Test
     fun holdingReportsTheMaximumOnceAndStops() = runTest {
-        val s = Setup(this, intercept, maxLevel = 14)
+        val s = Setup(this, intercept.copy(maxLevel = 14))
         val feedback = collectFeedback(s)
         s.handler.onKeyDown(VolumeDirection.UP, 0)
         advanceTimeBy(60_000)
         assertEquals(
             listOf(
-                VolumeFeedback.Changed(livingRoom, 13, atLimit = false, previousLevel = 12),
-                VolumeFeedback.Changed(livingRoom, 14, atLimit = true, previousLevel = 13),
-                VolumeFeedback.Changed(livingRoom, 14, atLimit = true, previousLevel = 14),
+                VolumeFeedback.Changed(livingRoom, 13, atLimit = false, previousLevel = 12, maxLevel = 14),
+                VolumeFeedback.Changed(livingRoom, 14, atLimit = true, previousLevel = 13, maxLevel = 14),
+                VolumeFeedback.Changed(livingRoom, 14, atLimit = true, previousLevel = 14, maxLevel = 14),
             ),
             feedback,
         )
@@ -159,7 +159,7 @@ class VolumeKeyHandlerTest {
 
     @Test
     fun holdingAtZeroDoesNotRepeat() = runTest {
-        val s = Setup(this, Decision.Intercept(livingRoom, 0))
+        val s = Setup(this, Decision.Intercept(livingRoom, 0, maxLevel = 100))
         val feedback = collectFeedback(s)
         assertTrue(s.handler.onKeyDown(VolumeDirection.DOWN, 0))
         advanceTimeBy(60_000)

@@ -80,6 +80,7 @@ fun SettingsRoute(
             onBack = onBack,
             onStepChanged = viewModel::onStepChanged,
             onMaxLevelChanged = viewModel::onMaxLevelChanged,
+            onSpeakerMaximumChanged = viewModel::onSpeakerMaximumChanged,
             onOnScreenHintChanged = viewModel::onOnScreenHintChanged,
             onHintColorsChanged = viewModel::onHintColorsChanged,
             onVibrationChanged = viewModel::onVibrationChanged,
@@ -104,6 +105,7 @@ data class SettingsActions(
     val onBack: () -> Unit = {},
     val onStepChanged: (Int) -> Unit = {},
     val onMaxLevelChanged: (Int) -> Unit = {},
+    val onSpeakerMaximumChanged: (SpeakerMaximum, Int?) -> Unit = { _, _ -> },
     val onOnScreenHintChanged: (Boolean) -> Unit = {},
     val onHintColorsChanged: (HintColors) -> Unit = {},
     val onVibrationChanged: (Boolean) -> Unit = {},
@@ -124,6 +126,7 @@ data class SettingsActions(
 
 @Composable
 fun SettingsScreen(state: SettingsUiState, actions: SettingsActions) {
+    var showSpeakersDialog by rememberSaveable { mutableStateOf(false) }
     var showHostDialog by rememberSaveable { mutableStateOf(false) }
     var showHintColorsDialog by rememberSaveable { mutableStateOf(false) }
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
@@ -151,6 +154,10 @@ fun SettingsScreen(state: SettingsUiState, actions: SettingsActions) {
                 helper = stringResource(R.string.settings_max_helper),
                 onChange = actions.onMaxLevelChanged,
             )
+            ClickableSetting(
+                stringResource(R.string.settings_speaker_max),
+                speakerMaximumsLabel(state.speakers),
+            ) { showSpeakersDialog = true }
 
             SectionHeader(stringResource(R.string.settings_section_feedback))
             SwitchSetting(
@@ -237,6 +244,14 @@ fun SettingsScreen(state: SettingsUiState, actions: SettingsActions) {
                 ClickableSetting(stringResource(R.string.settings_developer), stringResource(R.string.settings_developer_text), actions.onOpenDeveloper)
             }
         }
+    }
+    if (showSpeakersDialog) {
+        SpeakerMaximumsDialog(
+            speakers = state.speakers,
+            commonMaximum = state.maxLevel,
+            onChange = actions.onSpeakerMaximumChanged,
+            onDismiss = { showSpeakersDialog = false },
+        )
     }
     if (showHostDialog) {
         ManualHostDialog(
@@ -375,6 +390,83 @@ private fun hintColorsLabel(colors: HintColors): String = stringResource(
     },
 )
 
+/** The speakers with their own maximum, or a note that there are none. */
+@Composable
+private fun speakerMaximumsLabel(speakers: List<SpeakerMaximum>): String {
+    val own = speakers.mapNotNull { s ->
+        s.maxLevel?.let { stringResource(R.string.settings_speaker_max_entry, s.name, it) }
+    }
+    return if (own.isEmpty()) stringResource(R.string.settings_speaker_max_none) else own.joinToString()
+}
+
+/** One switch per speaker, with a slider while it is on. Changes apply at once, so there is no save button. */
+@Composable
+private fun SpeakerMaximumsDialog(
+    speakers: List<SpeakerMaximum>,
+    commonMaximum: Int,
+    onChange: (SpeakerMaximum, Int?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_speaker_max)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.settings_speaker_max_text), style = MaterialTheme.typography.bodyMedium)
+                if (speakers.isEmpty()) {
+                    Text(
+                        stringResource(R.string.settings_speaker_max_no_speakers),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
+                speakers.forEach { speaker ->
+                    SpeakerMaximumRow(speaker, commonMaximum) { onChange(speaker, it) }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_done)) } },
+    )
+}
+
+@Composable
+private fun SpeakerMaximumRow(speaker: SpeakerMaximum, commonMaximum: Int, onChange: (Int?) -> Unit) {
+    val own = speaker.maxLevel != null
+    Column {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .toggleable(value = own, role = Role.Switch) { on -> onChange(if (on) commonMaximum else null) },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(speaker.name, style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    if (speaker.maxLevel != null) {
+                        stringResource(R.string.settings_speaker_max_own, speaker.maxLevel)
+                    } else {
+                        stringResource(R.string.settings_speaker_max_common, commonMaximum)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = own, onCheckedChange = null)
+        }
+        if (speaker.maxLevel != null) {
+            val range = FivolaSettings.MAX_LEVEL_RANGE
+            val description = stringResource(R.string.settings_speaker_max_slider, speaker.name)
+            ValueSlider(
+                value = speaker.maxLevel.toFloat(),
+                onValueChange = { onChange(it.toInt()) },
+                valueRange = range.first.toFloat()..range.last.toFloat(),
+                modifier = Modifier.semantics { contentDescription = description },
+            )
+        }
+    }
+}
+
 /** Choice of one of a few values. A tap applies the choice at once, so there is no save button. */
 @Composable
 private fun <T> ChoiceDialog(
@@ -473,7 +565,11 @@ internal fun Context.startSafely(intent: Intent) {
 
 private val previewState = SettingsUiState(
     step = 2,
-    maxLevel = 70,
+    maxLevel = 25,
+    speakers = listOf(
+        SpeakerMaximum(1, "Kitchen", null),
+        SpeakerMaximum(2, "Living room", 40),
+    ),
     onScreenHint = true,
     hintColors = HintColors.CONTRAST,
     vibration = false,
@@ -501,6 +597,18 @@ private fun SettingsPreview() = FivolaTheme(darkTheme = false, dynamicColor = fa
 @Composable
 private fun SettingsDarkPreview() = FivolaTheme(darkTheme = true, dynamicColor = false) {
     SettingsScreen(previewState, SettingsActions())
+}
+
+@Preview(name = "Maximum per speaker, light")
+@Composable
+private fun SpeakerMaximumsPreview() = FivolaTheme(darkTheme = false, dynamicColor = false) {
+    SpeakerMaximumsDialog(previewState.speakers, previewState.maxLevel, onChange = { _, _ -> }, onDismiss = {})
+}
+
+@Preview(name = "Maximum per speaker, dark")
+@Composable
+private fun SpeakerMaximumsDarkPreview() = FivolaTheme(darkTheme = true, dynamicColor = false) {
+    SpeakerMaximumsDialog(previewState.speakers, previewState.maxLevel, onChange = { _, _ -> }, onDismiss = {})
 }
 
 @Preview(name = "Theme choice, light")

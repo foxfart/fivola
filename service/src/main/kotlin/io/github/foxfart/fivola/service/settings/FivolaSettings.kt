@@ -2,14 +2,17 @@
 package io.github.foxfart.fivola.service.settings
 
 import io.github.foxfart.fivola.core.RepeatSettings
+import io.github.foxfart.fivola.core.SpeakerMaximums
 import io.github.foxfart.fivola.core.VolumeSettings
 
 /** The user's settings. The defaults are what a fresh installation starts with. */
 data class FivolaSettings(
     /** Main switch. When off, the volume keys always work as usual. */
     val enabled: Boolean = true,
-    /** Step size per key press and the maximum volume FIVOLA ever sets. */
+    /** Step size per key press, and the maximum volume of speakers without their own maximum. */
     val volume: VolumeSettings = VolumeSettings(),
+    /** Speakers with their own maximum volume, by player id. */
+    val speakerLimits: Map<Int, SpeakerLimit> = emptyMap(),
     /** How fast the volume changes while a key is held. */
     val repeat: RepeatSettings = RepeatSettings(),
     /** Manually configured HEOS device address; null means automatic discovery. */
@@ -32,6 +35,9 @@ data class FivolaSettings(
     /** Shows the developer screen in the settings. */
     val developerMode: Boolean = false,
 ) {
+    val speakerMaximums: SpeakerMaximums
+        get() = SpeakerMaximums(volume.maxLevel, speakerLimits.mapValues { it.value.maxLevel })
+
     companion object {
         val STEP_RANGE = 1..10
         val MAX_LEVEL_RANGE = 0..100

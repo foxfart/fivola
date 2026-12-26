@@ -18,6 +18,8 @@ import io.github.foxfart.fivola.heos.HeosPlayState
 import io.github.foxfart.fivola.heos.HeosPlayer
 import io.github.foxfart.fivola.heos.HeosPlayerState
 import io.github.foxfart.fivola.heos.HeosSystemState
+import io.github.foxfart.fivola.service.settings.FivolaSettings
+import io.github.foxfart.fivola.service.settings.SpeakerLimit
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -41,7 +43,8 @@ class DiagnosticsTest {
     )
 
     private val state = FakeEngine().state.value.copy(
-        decision = Decision.Intercept(VolumeTarget.Group(701, group.name), 20),
+        settings = FivolaSettings(speakerLimits = mapOf(703 to SpeakerLimit("Office", 40))),
+        decision = Decision.Intercept(VolumeTarget.Group(701, group.name), 20, maxLevel = 25),
         spotify = SpotifyStatus.Remote(PlaybackStatus.PLAYING, TrackMetadata("Song title", "Artist", null), 3, 16),
         heosConnection = HeosClient.ConnectionState.Connected("192.168.1.21"),
         heosDevice = HeosConnector.Status.Using("192.168.1.99", manual = true),
@@ -59,7 +62,7 @@ class DiagnosticsTest {
     )
 
     private val keyLog = listOf(
-        KeyLogEntry(1_700_000_000_000, VolumeDirection.UP, Decision.Intercept(VolumeTarget.Player(703, "Office"), 11), 12),
+        KeyLogEntry(1_700_000_000_000, VolumeDirection.UP, Decision.Intercept(VolumeTarget.Player(703, "Office"), 11, maxLevel = 40), 12),
         KeyLogEntry(1_700_000_002_500, VolumeDirection.DOWN, state.decision, 19),
     )
 
@@ -78,12 +81,13 @@ class DiagnosticsTest {
 
     @Test
     fun `the same speaker has the same number everywhere`() {
-        assertLine("decision: intercept Group 1 at 20")
+        assertLine("decision: intercept Group 1 at 20, max 25")
+        assertLine("own max: Speaker 3 40")
         assertLine("heos connection: connected to Speaker 2 (192.168.x.x)")
         assertLine("heos device: using a device that is not a listed speaker (192.168.x.x), entered by hand")
         assertLine("Group 1 volume=20 leader=Speaker 1 members=[Speaker 1, Speaker 2]")
-        assertLine("-2.5 UP intercept Speaker 3 at 11 -> 12")
-        assertLine("-0.0 DOWN intercept Group 1 at 20 -> 19")
+        assertLine("-2.5 UP intercept Speaker 3 at 11, max 40 -> 12")
+        assertLine("-0.0 DOWN intercept Group 1 at 20, max 25 -> 19")
     }
 
     @Test

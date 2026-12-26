@@ -13,6 +13,7 @@ import io.github.foxfart.fivola.service.engine.EngineState
 import io.github.foxfart.fivola.service.settings.FivolaSettings
 import io.github.foxfart.fivola.service.settings.HintColors
 import io.github.foxfart.fivola.service.settings.SettingsStore
+import io.github.foxfart.fivola.service.settings.SpeakerLimit
 import io.github.foxfart.fivola.service.settings.ThemeMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +31,10 @@ class FakeSettings(private val engine: FakeEngine) : SettingsStore {
     override suspend fun setEnabled(enabled: Boolean) = change { it.copy(enabled = enabled) }
     override suspend fun setStep(step: Int) = change { it.copy(volume = it.volume.copy(step = step)) }
     override suspend fun setMaxLevel(level: Int) = change { it.copy(volume = it.volume.copy(maxLevel = level)) }
+    override suspend fun setSpeakerLimit(pid: Int, limit: SpeakerLimit) =
+        change { it.copy(speakerLimits = it.speakerLimits + (pid to limit)) }
+
+    override suspend fun removeSpeakerLimit(pid: Int) = change { it.copy(speakerLimits = it.speakerLimits - pid) }
     override suspend fun setRepeat(initialDelayMs: Long, intervalMs: Long) =
         change { it.copy(repeat = RepeatSettings(initialDelayMs, intervalMs)) }
 

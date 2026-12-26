@@ -35,6 +35,8 @@ sealed interface VolumeFeedback {
         val level: Int,
         val atLimit: Boolean,
         val previousLevel: Int = level,
+        /** The maximum that applied to this press. */
+        val maxLevel: Int = 100,
     ) : VolumeFeedback {
         /** True if the press moved the volume; false at the maximum (or above it) and at 0. */
         val moved: Boolean get() = level != previousLevel
@@ -111,7 +113,8 @@ class VolumeController(
         }
         val atLimit = (direction == VolumeDirection.UP && level >= settings.maxLevel) ||
             (direction == VolumeDirection.DOWN && level == 0)
-        return VolumeFeedback.Changed(target, level, atLimit, previousLevel = base).also { _feedback.tryEmit(it) }
+        return VolumeFeedback.Changed(target, level, atLimit, previousLevel = base, maxLevel = settings.maxLevel)
+            .also { _feedback.tryEmit(it) }
     }
 
     /** Forgets the current burst, e.g. when interception stops. */

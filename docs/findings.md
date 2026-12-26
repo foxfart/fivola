@@ -98,6 +98,9 @@ testing are left out on purpose; values in examples are invented.
 - **Volume commands are confirmed by an event.** With change events registered, `player/set_volume`
   is answered with `success` and, within the same millisecond, `event/player_volume_changed` for
   that pid, sent to the connection that issued the command as well; also when the level did not change.
+- **Group volume:** the HEOS app shows the level of the loudest member as the volume of the group. The
+  spec only gives the range 0–100. FIVOLA therefore limits a group by the member that has the least room
+  left up to its own maximum, whatever the way HEOS spreads a new group level over the members.
 - **Each `player_volume_changed` event usually arrives twice** with the same level. Handle idempotently.
 - `player_now_playing_progress` arrives about once per second while playing. Ignore it.
 
@@ -215,4 +218,7 @@ with Android 17. Scenarios are those of the [device test protocol](device-test-p
 
 ## Open questions
 
+- How does `group/set_volume` spread a new level over members with different levels: the same difference
+  for each, or in proportion? Does it send `player_volume_changed` for every member, like a change made
+  by Spotify? The maximum of a group relies on these events.
 - Is a speaker that HEOS powers on via a smart plug announced with `players_changed`?

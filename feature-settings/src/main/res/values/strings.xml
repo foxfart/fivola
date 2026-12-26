@@ -3,13 +3,22 @@
 <resources>
     <string name="settings_title">Settings</string>
     <string name="settings_save">Save</string>
+    <string name="settings_done">Done</string>
     <string name="settings_cancel">Cancel</string>
 
     <string name="settings_section_volume">Volume</string>
     <string name="settings_step">Step per key press</string>
     <string name="settings_step_helper">1 to 10 out of 100. Spotify itself uses about 6.</string>
     <string name="settings_max">Maximum volume</string>
-    <string name="settings_max_helper">Hearing protection: FIVOLA never sets the volume above this value.</string>
+    <string name="settings_max_helper">Hearing protection: FIVOLA never sets the volume above this value, except on speakers with their own maximum.</string>
+    <string name="settings_speaker_max">Maximum per speaker</string>
+    <string name="settings_speaker_max_none">The same maximum for all speakers</string>
+    <string name="settings_speaker_max_entry">%1$s: %2$d</string>
+    <string name="settings_speaker_max_text">For speakers that need a higher or lower value, such as an AV receiver. In a group, the volume rises only until the first speaker reaches its maximum.</string>
+    <string name="settings_speaker_max_no_speakers">No speakers found yet. They appear here once FIVOLA is connected to HEOS.</string>
+    <string name="settings_speaker_max_own">Own maximum: %1$d</string>
+    <string name="settings_speaker_max_common">Same as all speakers: %1$d</string>
+    <string name="settings_speaker_max_slider">Maximum volume of %1$s</string>
 
     <string name="settings_section_feedback">Feedback</string>
     <string name="settings_hint">Show speaker and volume</string>

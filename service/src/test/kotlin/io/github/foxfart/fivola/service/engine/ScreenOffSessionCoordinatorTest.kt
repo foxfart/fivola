@@ -36,7 +36,7 @@ class ScreenOffSessionCoordinatorTest {
     }
 
     private val session = FakeSession()
-    private val intercept = Decision.Intercept(VolumeTarget.Player(LIVING_ROOM, "Living room"), 20)
+    private val intercept = Decision.Intercept(VolumeTarget.Player(LIVING_ROOM, "Living room"), 20, maxLevel = 100)
     private val pass = Decision.PassThrough(Decision.Reason.SPOTIFY_NOT_REMOTE)
     private val decision = MutableStateFlow<Decision>(pass)
     private val settings = MutableStateFlow(FivolaSettings())

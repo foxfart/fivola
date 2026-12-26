@@ -19,12 +19,12 @@ class InterceptionPolicyTest {
         state: io.github.foxfart.fivola.heos.HeosSystemState = heos,
         unreachable: VolumeTarget? = null,
     ) = InterceptionPolicy.decide(
-        InterceptionInput(enabled, spotify, connected, TargetResolver().resolve(spotify, state), unreachable),
+        InterceptionInput(enabled, spotify, connected, TargetResolver().resolve(spotify, state), unreachable, maxLevel = 40),
     )
 
     @Test
     fun interceptsSpotifyConnectOnHeos() {
-        assertEquals(Decision.Intercept(VolumeTarget.Player(LIVING_ROOM, "Living room"), 12), decide())
+        assertEquals(Decision.Intercept(VolumeTarget.Player(LIVING_ROOM, "Living room"), 12, maxLevel = 40), decide())
     }
 
     @Test
@@ -66,7 +66,7 @@ class InterceptionPolicyTest {
     @Test
     fun anotherUnreachableSpeakerDoesNotMatter() {
         assertEquals(
-            Decision.Intercept(VolumeTarget.Player(LIVING_ROOM, "Living room"), 12),
+            Decision.Intercept(VolumeTarget.Player(LIVING_ROOM, "Living room"), 12, maxLevel = 40),
             decide(unreachable = VolumeTarget.Player(Scenarios.OFFICE, "Office")),
         )
     }

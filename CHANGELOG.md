@@ -99,3 +99,6 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 - The volume no longer keeps rising or falling by itself when the screen turns off while a volume key is
   held: Android does not report the release then, so FIVOLA went on up to the maximum volume and kept
   vibrating. Holding a key also ends at the maximum and at 0, with a single vibration at the maximum
+- Speakers can have their own maximum volume, higher or lower than the common one, e.g. for an AV receiver
+  that needs higher numbers for the same loudness. A group rises only until the first of its speakers
+  reaches its own maximum

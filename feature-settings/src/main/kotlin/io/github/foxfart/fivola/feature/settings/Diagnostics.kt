@@ -28,6 +28,8 @@ object Diagnostics {
         appendLine("FIVOLA $versionName")
         appendLine("decision: ${describe(state.decision, names::of)}")
         appendLine("enabled: ${state.settings.enabled}, step: ${state.settings.volume.step}, max: ${state.settings.volume.maxLevel}")
+        val limits = state.settings.speakerLimits.map { (pid, limit) -> "${names.speaker(pid)} ${limit.maxLevel}" }
+        appendLine("own max: ${limits.ifEmpty { listOf("none") }.joinToString()}")
         appendLine("screen-off session: ${state.settings.screenOffSession}")
         appendLine("spotify: ${describe(state.spotify)}")
         appendLine("heos connection: ${connection(state.heosConnection, names)}")
@@ -69,7 +71,7 @@ object Diagnostics {
     }
 
     private fun describe(decision: Decision, name: (VolumeTarget) -> String): String = when (decision) {
-        is Decision.Intercept -> "intercept ${name(decision.target)} at ${decision.currentVolume}"
+        is Decision.Intercept -> "intercept ${name(decision.target)} at ${decision.currentVolume}, max ${decision.maxLevel}"
         is Decision.PassThrough -> "pass through (${decision.reason})"
     }
 
