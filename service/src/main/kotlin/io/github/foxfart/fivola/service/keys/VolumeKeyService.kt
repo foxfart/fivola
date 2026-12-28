@@ -49,7 +49,7 @@ class VolumeKeyService : AccessibilityService() {
                                 hint.show(
                                     targetName = f.target.name.trim(),
                                     level = f.level,
-                                    maxLevel = settings.volume.maxLevel,
+                                    maxLevel = f.maxLevel,
                                     atLimit = f.atLimit,
                                     colors = settings.hintColors,
                                 )

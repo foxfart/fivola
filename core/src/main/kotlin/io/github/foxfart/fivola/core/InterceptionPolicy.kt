@@ -9,10 +9,13 @@ data class InterceptionInput(
     val resolution: Resolution,
     /** A speaker or group that did not answer the last volume command; keys for it pass through. */
     val unreachableTarget: VolumeTarget? = null,
+    /** The highest level that may be set on the target, see [MaxLevelResolver]. */
+    val maxLevel: Int,
 )
 
 sealed interface Decision {
-    data class Intercept(val target: VolumeTarget, val currentVolume: Int?) : Decision
+    /** Set the volume of [target], but never above [maxLevel]. */
+    data class Intercept(val target: VolumeTarget, val currentVolume: Int?, val maxLevel: Int) : Decision
     data class PassThrough(val reason: Reason) : Decision
 
     enum class Reason {
@@ -42,7 +45,7 @@ object InterceptionPolicy {
             is Resolution.Found -> when {
                 r.target == input.unreachableTarget -> pass(Decision.Reason.TARGET_UNREACHABLE)
                 r.volume == null -> pass(Decision.Reason.VOLUME_UNKNOWN)
-                else -> Decision.Intercept(r.target, r.volume)
+                else -> Decision.Intercept(r.target, r.volume, input.maxLevel)
             }
             is Resolution.NotFound -> when (r.reason) {
                 Resolution.Reason.SPOTIFY_NOT_REMOTE -> pass(Decision.Reason.SPOTIFY_NOT_REMOTE)

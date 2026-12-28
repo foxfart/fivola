@@ -6,12 +6,16 @@ import io.github.foxfart.fivola.core.HeosConnectionGovernor
 import io.github.foxfart.fivola.core.InterceptionInput
 import io.github.foxfart.fivola.core.InterceptionPolicy
 import io.github.foxfart.fivola.core.KeyLogEntry
+import io.github.foxfart.fivola.core.MaxLevelResolver
+import io.github.foxfart.fivola.core.Resolution
+import io.github.foxfart.fivola.core.SpeakerMaximums
 import io.github.foxfart.fivola.core.SpotifyStatus
 import io.github.foxfart.fivola.core.TargetResolver
 import io.github.foxfart.fivola.core.VolumeController
 import io.github.foxfart.fivola.core.VolumeDirection
 import io.github.foxfart.fivola.core.VolumeFeedback
 import io.github.foxfart.fivola.core.VolumeKeyHandler
+import io.github.foxfart.fivola.core.VolumeSettings
 import io.github.foxfart.fivola.core.VolumeTarget
 import io.github.foxfart.fivola.heos.DebugLog
 import io.github.foxfart.fivola.heos.HeosClient
@@ -98,8 +102,12 @@ class InterceptionEngine(
     private var lastInterceptAt: Long? = null
 
     private val targetResolver = TargetResolver(clock = clock)
+    private val maxLevelResolver = MaxLevelResolver(clock = clock)
 
-    /** Changes when the resolver may have stopped relying on a remembered speaker. */
+    /**
+     * Changes when the target resolver may have stopped relying on a remembered speaker, or the
+     * volumes of a group have settled.
+     */
     private val targetRecheck = MutableStateFlow(0)
 
     private val volumeController = VolumeController(scope, heos::setVolume)
@@ -108,7 +116,7 @@ class InterceptionEngine(
         scope = scope,
         controller = volumeController,
         decide = ::currentDecision,
-        volumeSettings = { settings.value.volume },
+        stepSize = { settings.value.volume.step },
         repeatSettings = { settings.value.repeat },
         screenOn = screenOn,
         clock = clock,
@@ -227,11 +235,14 @@ class InterceptionEngine(
                 }
             }
         }
-        // The resolver relies on a remembered speaker only for a while. When that time is over nothing
-        // else changes, so the decision has to be made again.
+        // The resolver relies on a remembered speaker only for a while, and the maximum of a group is
+        // calculated anew only once its volumes have settled. When that time is over nothing else
+        // changes, so the decision has to be made again.
         scope.launch {
             combine(spotify, heos.system, ::Pair).collectLatest {
-                delay(TargetResolver.DEFAULT_GRACE_MS)
+                delay(MaxLevelResolver.DEFAULT_SETTLE_MS)
+                targetRecheck.update { it + 1 }
+                delay(TargetResolver.DEFAULT_GRACE_MS - MaxLevelResolver.DEFAULT_SETTLE_MS)
                 targetRecheck.update { it + 1 }
             }
         }
@@ -296,14 +307,22 @@ class InterceptionEngine(
     /** Evaluated synchronously on every key press: only reads current values. */
     fun currentDecision(): Decision {
         val spotifyNow = spotify.value
+        val settingsNow = settings.value
+        val systemNow = heos.system.value
         val connected = heos.connection.value is HeosClient.ConnectionState.Connected
+        val resolution = targetResolver.resolve(spotifyNow, systemNow)
         return InterceptionPolicy.decide(
             InterceptionInput(
-                enabled = settings.value.enabled,
+                enabled = settingsNow.enabled,
                 spotify = spotifyNow,
                 heosConnected = connected,
-                resolution = targetResolver.resolve(spotifyNow, heos.system.value),
+                resolution = resolution,
                 unreachableTarget = unreachable.value,
+                maxLevel = when (resolution) {
+                    is Resolution.Found ->
+                        maxLevelResolver.resolve(resolution.target, systemNow, settingsNow.speakerMaximums)
+                    is Resolution.NotFound -> settingsNow.volume.maxLevel
+                },
             ),
         )
     }
@@ -345,7 +364,8 @@ class InterceptionEngine(
     /** One volume step requested through the remote-volume media session (screen off). */
     fun onRemoteAdjust(direction: VolumeDirection) {
         val d = currentDecision() as? Decision.Intercept ?: return
-        volumeController.press(direction, d.target, d.currentVolume ?: 0, settings.value.volume)
+        val volumeSettings = VolumeSettings(settings.value.volume.step, d.maxLevel)
+        volumeController.press(direction, d.target, d.currentVolume ?: 0, volumeSettings)
     }
 
     /** An absolute level requested through the remote-volume media session. */
@@ -357,7 +377,7 @@ class InterceptionEngine(
      */
     override fun setVolume(level: Int) {
         val d = currentDecision() as? Decision.Intercept ?: return
-        val capped = level.coerceIn(0, settings.value.volume.maxLevel)
+        val capped = level.coerceIn(0, d.maxLevel)
         levelRequests.trySend(d.target to capped)
     }
 

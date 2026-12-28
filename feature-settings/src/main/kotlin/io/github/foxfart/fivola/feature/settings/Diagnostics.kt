@@ -3,6 +3,7 @@ package io.github.foxfart.fivola.feature.settings
 
 import io.github.foxfart.fivola.core.Decision
 import io.github.foxfart.fivola.core.KeyLogEntry
+import io.github.foxfart.fivola.core.MaxLevelResolver
 import io.github.foxfart.fivola.core.SpotifyStatus
 import io.github.foxfart.fivola.core.TrackComparison
 import io.github.foxfart.fivola.core.VolumeTarget
@@ -28,6 +29,8 @@ object Diagnostics {
         appendLine("FIVOLA $versionName")
         appendLine("decision: ${describe(state.decision, names::of)}")
         appendLine("enabled: ${state.settings.enabled}, step: ${state.settings.volume.step}, max: ${state.settings.volume.maxLevel}")
+        val limits = state.settings.speakerLimits.map { (pid, limit) -> "${names.speaker(pid)} ${limit.maxLevel}" }
+        appendLine("own max: ${limits.ifEmpty { listOf("none") }.joinToString()}")
         appendLine("screen-off session: ${state.settings.screenOffSession}")
         appendLine("spotify: ${describe(state.spotify)}")
         appendLine("heos connection: ${connection(state.heosConnection, names)}")
@@ -47,7 +50,8 @@ object Diagnostics {
             val members = g.members.joinToString { names.speaker(it.pid) }
             appendLine(
                 "  ${names.group(g.gid)} volume=${state.heos.groupVolumes[g.gid]} " +
-                    "leader=${names.speaker(g.leaderPid)} members=[$members]",
+                    "leader=${names.speaker(g.leaderPid)} members=[$members] " +
+                    "level of loudest member: ${answer(MaxLevelResolver.followsLoudestMember(g.gid, state.heos))}",
             )
         }
         appendLine("key log (${keyLog.size}), seconds before the last press")
@@ -69,7 +73,7 @@ object Diagnostics {
     }
 
     private fun describe(decision: Decision, name: (VolumeTarget) -> String): String = when (decision) {
-        is Decision.Intercept -> "intercept ${name(decision.target)} at ${decision.currentVolume}"
+        is Decision.Intercept -> "intercept ${name(decision.target)} at ${decision.currentVolume}, max ${decision.maxLevel}"
         is Decision.PassThrough -> "pass through (${decision.reason})"
     }
 

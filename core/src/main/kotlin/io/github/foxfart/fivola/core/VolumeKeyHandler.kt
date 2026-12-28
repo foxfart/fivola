@@ -39,7 +39,7 @@ class VolumeKeyHandler(
     private val scope: CoroutineScope,
     private val controller: VolumeController,
     private val decide: () -> Decision,
-    private val volumeSettings: () -> VolumeSettings,
+    private val stepSize: () -> Int,
     private val repeatSettings: () -> RepeatSettings = { RepeatSettings() },
     private val screenOn: () -> Boolean = { true },
     private val clock: () -> Long = System::currentTimeMillis,
@@ -97,7 +97,12 @@ class VolumeKeyHandler(
     }
 
     private fun step(direction: VolumeDirection, decision: Decision.Intercept): VolumeFeedback.Changed =
-        controller.press(direction, decision.target, decision.currentVolume ?: 0, volumeSettings())
+        controller.press(
+            direction,
+            decision.target,
+            decision.currentVolume ?: 0,
+            VolumeSettings(stepSize(), decision.maxLevel),
+        )
 
     private fun record(direction: VolumeDirection, decision: Decision, level: Int?) {
         _log.update { (it + KeyLogEntry(clock(), direction, decision, level)).takeLast(MAX_LOG) }

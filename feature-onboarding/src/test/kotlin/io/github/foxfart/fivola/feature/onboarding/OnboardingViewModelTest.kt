@@ -16,6 +16,7 @@ import io.github.foxfart.fivola.service.engine.EngineState
 import io.github.foxfart.fivola.service.settings.FivolaSettings
 import io.github.foxfart.fivola.service.settings.HintColors
 import io.github.foxfart.fivola.service.settings.SettingsStore
+import io.github.foxfart.fivola.service.settings.SpeakerLimit
 import io.github.foxfart.fivola.service.settings.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -84,6 +85,8 @@ class OnboardingViewModelTest {
         override suspend fun setEnabled(enabled: Boolean) = Unit
         override suspend fun setStep(step: Int) = Unit
         override suspend fun setMaxLevel(level: Int) = Unit
+        override suspend fun setSpeakerLimit(pid: Int, limit: SpeakerLimit) = Unit
+        override suspend fun removeSpeakerLimit(pid: Int) = Unit
         override suspend fun setRepeat(initialDelayMs: Long, intervalMs: Long) = Unit
         override suspend fun setManualHost(host: String?) {
             manualHost = host
@@ -403,7 +406,7 @@ class OnboardingViewModelTest {
         assertNull(vm.uiState.value.tryIt.change)
 
         engine.state.update {
-            it.copy(decision = Decision.Intercept(livingRoom, 10), lastChange = VolumeFeedback.Changed(livingRoom, 11, false, 10))
+            it.copy(decision = Decision.Intercept(livingRoom, 10, maxLevel = 100), lastChange = VolumeFeedback.Changed(livingRoom, 11, false, 10))
         }
         runCurrent()
         val tryIt = vm.uiState.value.tryIt

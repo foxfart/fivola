@@ -138,7 +138,7 @@ object StatusMapper {
             targetName = target.name.trim(),
             groupSize = groupSize,
             volume = volume,
-            maxVolume = state.settings.volume.maxLevel,
+            maxVolume = decision.maxLevel,
             title = metadata?.title,
             artist = metadata?.artist,
         )

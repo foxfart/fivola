@@ -4,6 +4,7 @@ package io.github.foxfart.fivola.service.settings
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -80,6 +81,32 @@ class SettingsRepositoryTest {
         assertEquals(0, s.volume.maxLevel)
         assertEquals(50L, s.repeat.intervalMs)
         assertEquals(1_000L, s.repeat.initialDelayMs)
+    }
+
+    @Test
+    fun `stores, changes and removes the maximum of single speakers`() = runTest {
+        val repo = repository()
+        repo.setSpeakerLimit(1, SpeakerLimit("Living room", 40))
+        repo.setSpeakerLimit(-2, SpeakerLimit("Kitchen: left", 300))
+        repo.setSpeakerLimit(1, SpeakerLimit("Living room", 45))
+        assertEquals(
+            mapOf(1 to SpeakerLimit("Living room", 45), -2 to SpeakerLimit("Kitchen: left", 100)),
+            repo.settings.first().speakerLimits,
+        )
+
+        repo.removeSpeakerLimit(-2)
+        assertEquals(mapOf(1 to SpeakerLimit("Living room", 45)), repo.settings.first().speakerLimits)
+    }
+
+    @Test
+    fun `stored speaker limits that are not valid are left out`() = runTest {
+        val store = InMemoryPreferencesDataStore()
+        store.edit {
+            it[stringSetPreferencesKey("speaker_limits")] =
+                setOf("", "1", "2:30", "x:30:Office", "3:101:Office", "4:-1:Office", "5:35:Kitchen")
+        }
+
+        assertEquals(mapOf(5 to SpeakerLimit("Kitchen", 35)), SettingsRepository(store).settings.first().speakerLimits)
     }
 
     @Test

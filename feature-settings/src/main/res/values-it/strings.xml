@@ -3,13 +3,22 @@
 <resources>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_save">Salva</string>
+    <string name="settings_done">Fine</string>
     <string name="settings_cancel">Annulla</string>
 
     <string name="settings_section_volume">Volume</string>
     <string name="settings_step">Passo per pressione</string>
     <string name="settings_step_helper">Da 1 a 10 su 100. Spotify stesso usa circa 6.</string>
     <string name="settings_max">Volume massimo</string>
-    <string name="settings_max_helper">Protezione dell’udito: FIVOLA non imposta mai il volume oltre questo valore.</string>
+    <string name="settings_max_helper">Protezione dell’udito: FIVOLA non imposta mai il volume oltre questo valore, tranne sui diffusori con un proprio massimo.</string>
+    <string name="settings_speaker_max">Massimo per diffusore</string>
+    <string name="settings_speaker_max_none">Lo stesso massimo per tutti i diffusori</string>
+    <string name="settings_speaker_max_entry">%1$s: %2$d</string>
+    <string name="settings_speaker_max_text">Per i diffusori che richiedono un valore più alto o più basso, come un sintoamplificatore AV. In un gruppo il volume sale solo finché il primo diffusore raggiunge il suo massimo.</string>
+    <string name="settings_speaker_max_no_speakers">Nessun diffusore trovato finora. Compaiono qui quando FIVOLA è connesso a HEOS.</string>
+    <string name="settings_speaker_max_own">Massimo proprio: %1$d</string>
+    <string name="settings_speaker_max_common">Come tutti i diffusori: %1$d</string>
+    <string name="settings_speaker_max_slider">Volume massimo di %1$s</string>
 
     <string name="settings_section_feedback">Feedback</string>
     <string name="settings_hint">Mostra altoparlante e volume</string>

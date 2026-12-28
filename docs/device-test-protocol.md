@@ -28,5 +28,7 @@ Record the date, phone, Android version and FIVOLA version at the top of each ru
 | 20 | As 18, both play the same track | No wrong speaker: keys work as usual on both phones until the tracks differ |
 | 21 | Set the speaker above the maximum volume in the HEOS app, then press "volume down", or tap the right end of the slider | Volume goes straight to the maximum |
 | 22 | Set a low maximum volume, hold "volume up", turn the screen off with the power key, then release both; repeat with "volume down" | The volume stops when the screen turns off, no further vibration; single presses still work with the screen off and on |
+| 23 | Give one speaker a higher maximum than the common one; play on it, then on another speaker | Each speaker stops at its own maximum: keys with the screen on and off, slider on the start card, and hint |
+| 24 | Group the speaker from 23 with another one, both below their maximum at different levels; hold "volume up", pause, press again; then go far down and up again without a pause; watch each speaker's volume in the HEOS app | The group stops when the first speaker reaches its maximum; no speaker goes above its own maximum; "Copy diagnostics" says "level of loudest member: yes". If possible, repeat with another group leader |
 
 Findings from real devices go to [findings.md](findings.md).

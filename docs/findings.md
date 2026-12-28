@@ -98,6 +98,24 @@ testing are left out on purpose; values in examples are invented.
 - **Volume commands are confirmed by an event.** With change events registered, `player/set_volume`
   is answered with `success` and, within the same millisecond, `event/player_volume_changed` for
   that pid, sent to the connection that issued the command as well; also when the level did not change.
+- **Group volume, measured on one group only:** an AVR-S970H and a Denon Home 250 as the leader, firmware
+  as above. The spec gives nothing but the range 0–100, so other models, firmware versions or larger
+  groups may differ. With the AVR as the leader, all levels fitted these rules too, but the members were
+  only 2 apart, too close to tell proportions from differences. FIVOLA therefore uses these rules only while
+  the group has the level of its loudest member; otherwise the lowest maximum of all members applies.
+  "Copy diagnostics" says for each group whether that is the case. The next points are from this group.
+- **The volume of a group is the level of its loudest member.** Setting one member's volume changes the
+  group level only if the loudest level changes.
+- **`group/set_volume` keeps proportions, not differences**, and rounds to whole levels:
+  - Down: each member keeps its share of the group level. 20/15 set to 19, 16 and 10 gives 19/14, 16/12
+    and 10/8. At 0 all members are at 0 and rise together from there.
+  - Up: each member keeps its share of the way to 100, so quieter members rise a little more. 8/1 set to
+    20 gives 20/14, 10/1 set to 20 gives 20/12. In steps of 1, all members rise by 1.
+  - So turning a group down and up again brings its members closer together: 15/10 set to 5 and back to
+    15 gives 15/13.
+- `group/set_volume` sends `group_volume_changed` and then `player_volume_changed` for every member whose
+  level changes, usually within about 10 ms (once 74 ms). The second copy of a member's event came up to
+  0.6 s later.
 - **Each `player_volume_changed` event usually arrives twice** with the same level. Handle idempotently.
 - `player_now_playing_progress` arrives about once per second while playing. Ignore it.
 
@@ -212,7 +230,11 @@ with Android 17. Scenarios are those of the [device test protocol](device-test-p
 | 14–17 | As expected | pass |
 | 18–21 | As expected (run on 2026-12-20) | pass |
 | 22 | As expected (run on 2026-12-26) | pass |
+| 23 | Every speaker stopped at its own maximum: held key, screen off and slider (run on 2026-12-28) | pass |
+| 24 | No member above its own maximum, also after going far down and up in one go; the group then stopped earlier, because its members were closer together. Run with each of the two members as the leader (2026-12-28) | pass |
 
 ## Open questions
 
+- Do other models, firmware versions and larger groups spread a group volume in the same way? Does an AVR
+  as the group leader, with members far apart?
 - Is a speaker that HEOS powers on via a smart plug announced with `players_changed`?

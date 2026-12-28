@@ -67,6 +67,34 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun `a speaker gets its own maximum and the common one again`() = runTest(dispatcher) {
+        val players = mapOf(
+            1 to HeosPlayerState(HeosPlayer(1, "Living room ", null, null, null)),
+            2 to HeosPlayerState(HeosPlayer(2, "Kitchen", null, null, null)),
+        )
+        engine.state.update { it.copy(heos = HeosSystemState(connected = true, synced = true, players = players)) }
+        val vm = SettingsViewModel(engine, settings, "1.0.0")
+        backgroundScope.launch { vm.uiState.collect {} }
+        runCurrent()
+        val kitchen = SpeakerMaximum(2, "Kitchen", null)
+        val livingRoom = SpeakerMaximum(1, "Living room", null)
+        assertEquals(listOf(kitchen, livingRoom), vm.uiState.value.speakers)
+
+        vm.onSpeakerMaximumChanged(livingRoom, 40)
+        runCurrent()
+        assertEquals(listOf(kitchen, livingRoom.copy(maxLevel = 40)), vm.uiState.value.speakers)
+
+        // Without a connection, the speaker stays in the list so its maximum can still be changed.
+        engine.state.update { it.copy(heos = HeosSystemState()) }
+        runCurrent()
+        assertEquals(listOf(livingRoom.copy(maxLevel = 40)), vm.uiState.value.speakers)
+
+        vm.onSpeakerMaximumChanged(livingRoom, null)
+        runCurrent()
+        assertTrue(vm.uiState.value.speakers.isEmpty())
+    }
+
+    @Test
     fun `manual address is validated and can be cleared`() = runTest(dispatcher) {
         val vm = SettingsViewModel(engine, settings, "1.0.0")
         vm.onManualHostEntered("not an address")
