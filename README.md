@@ -29,13 +29,17 @@
 2. **Press your phone's volume keys,** with the screen on or off.
 3. **FIVOLA sets the volume on the speaker** in your steps and, if you like, shows where you are.
 
+**Never too loud:** set a maximum volume that FIVOLA does not go above. Speakers that need higher or
+lower numbers for the same loudness, such as an AV receiver, can have their own maximum. A group rises
+only until the first of its speakers reaches its maximum.
+
 Everywhere else (other apps, Bluetooth, calls, Spotify on the phone itself) your volume keys work
 as if FIVOLA were not installed.
 
 <p align="center">
   <img src="docs/images/screenshot-start.png" alt="Start screen: live status, step size at hand" width="30%">
   <img src="docs/images/screenshot-hint.png" alt="On-screen hint: speaker and volume at a glance" width="30%">
-  <img src="docs/images/screenshot-settings.png" alt="Settings: steps, maximum volume, feedback" width="30%">
+  <img src="docs/images/screenshot-settings.png" alt="Settings: steps, maximum volume for all or single speakers, feedback" width="30%">
 </p>
 <p align="center">
   <sub><strong>Start screen</strong> with live status · <strong>On-screen hint</strong> with speaker and volume · <strong>Settings</strong> for steps, maximum volume and feedback</sub>
